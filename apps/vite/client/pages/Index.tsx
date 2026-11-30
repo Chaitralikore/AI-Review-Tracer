@@ -1,49 +1,122 @@
-/**
- * Throwaway placeholder for `/`. Replace this whole file; it is not a layout.
- *
- * Shown in the live frame before the agent's first write, OR when the agent
- * wrote real code but parked it at a side route (e.g. `/login`) and left `/`
- * untouched. No visible text: `data-mercury-placeholder` marks the second case
- * in the DOM (`document.querySelector("[data-mercury-placeholder]")`). Theme
- * tokens only, so it takes the design-system palette when one is compiled into
- * global.css. See AGENTS.md "Home route and page plan".
- * Height stays a Tailwind class: the viewport Vite plugin rewrites `vh` in
- * compiled CSS only, not in this inline <style>.
- */
-const css = `
-.mp{display:flex;align-items:center;justify-content:center;background:var(--background);
-  --sk-1:color-mix(in srgb,var(--muted-foreground) 14%,var(--muted));--sk-2:color-mix(in srgb,var(--muted-foreground) 26%,var(--muted))}
-.mp-stack{container-type:inline-size;position:relative;width:min(84%,640px);aspect-ratio:933/588}
-.mp-card{position:absolute;width:77%;height:68.7%;left:calc(var(--x) - 38.5%);top:calc(var(--y) - 34.35%);transform:rotate(var(--r));
-  background:var(--card);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:1.6cqw;
-  box-shadow:0 .3cqw 1cqw rgb(0 0 0/.08),0 .15cqw .45cqw rgb(0 0 0/.04),0 0 .1cqw rgb(0 0 0/.08)}
-.mp-c1{--x:48.1%;--y:40%;--r:3.65deg}.mp-c2{--x:58.4%;--y:53.2%;--r:4deg}.mp-c3{--x:42%;--y:56.6%;--r:-5.66deg}
-.mp-sk{position:absolute;background:var(--sk-1);border-radius:1.1cqw}
-.mp-img{left:61%;top:11.6%;width:35%;height:77%}
-.mp-b1,.mp-b2{height:6.2%;border-radius:999px}
-.mp-b1{left:9%;top:41.6%;width:29%;background:var(--sk-2)}.mp-b2{left:9.4%;top:53%;width:48.2%}
-.mp-flip .mp-img{left:3.8%}.mp-flip .mp-b1{left:63%}.mp-flip .mp-b2{left:43.3%}
-@media (max-width:640px){.mp-stack{width:94%}}
-@media (prefers-reduced-motion:no-preference){
-  .mp-sk{background-image:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--card) 65%,transparent) 50%,transparent 65%);
-    background-size:250% 100%;background-repeat:no-repeat;background-position:150% 0;animation:mp-shim 2.2s ease-in-out infinite}
-  .mp-c2 .mp-sk{animation-delay:.15s}.mp-c3 .mp-sk{animation-delay:.3s}
-  @keyframes mp-shim{to{background-position:-50% 0}}
-}`;
+import { useRef, useState } from "react"
+import { useTheme } from "next-themes"
+import { AlertTriangle, X } from "lucide-react"
+import { AppHeader, type Tab } from "../components/AppHeader"
+import { EmptyState } from "../components/EmptyState"
+import { ReviewTab } from "../components/ReviewTab"
+import { CategoriesTab } from "../components/CategoriesTab"
+import { CompareTab } from "../components/CompareTab"
+import { SummaryTab } from "../components/SummaryTab"
+import { DARK_THEME_VARS } from "../lib/theme"
+import { SAMPLE_TRACES } from "../lib/sample"
+import { downloadText, parseCSV, rowsToTraces, tracesToCSV } from "../lib/traces"
+import { useTraceStore } from "../lib/useTraceStore"
 
 export default function Index() {
+  const store = useTraceStore()
+  const { data } = store
+  const { resolvedTheme } = useTheme()
+  const [tab, setTab] = useState<Tab>("review")
+  const [notice, setNotice] = useState("")
+  const fileRef = useRef<HTMLInputElement>(null)
+  const hasData = data.traces.length > 0
+
+  const handleImport = async (file: File) => {
+    try {
+      const text = await file.text()
+      const { traces, extraColumns } = rowsToTraces(parseCSV(text))
+      if (traces.length === 0) {
+        setNotice(`No rows found in ${file.name}. The first line must be a header row.`)
+        return
+      }
+      const hasWork = data.traces.some((t) => t.status || t.note.trim())
+      if (
+        hasWork &&
+        !window.confirm("Replace the current traces? Export a CSV first if you want to keep your annotations.")
+      ) {
+        return
+      }
+      store.replaceAll(traces, extraColumns, file.name)
+      setNotice("")
+      setTab("review")
+    } catch {
+      setNotice(`Couldn't read ${file.name}. Make sure it is a UTF-8 CSV file.`)
+    }
+  }
+
+  const handleExport = () => {
+    const base = (data.fileName || "traces").replace(/\.csv$/i, "")
+    const stamp = new Date().toISOString().slice(0, 10)
+    downloadText(`${base}-reviewed-${stamp}.csv`, tracesToCSV(data.traces, data.extraColumns))
+  }
+
   return (
-    <main className="mp min-h-screen" data-mercury-placeholder="home" aria-busy="true">
-      <style>{css}</style>
-      <div className="mp-stack" aria-hidden="true">
-        {["mp-c1 mp-flip", "mp-c2 mp-flip", "mp-c3"].map((c) => (
-          <div key={c} className={`mp-card ${c}`}>
-            <div className="mp-sk mp-img" />
-            <div className="mp-sk mp-b1" />
-            <div className="mp-sk mp-b2" />
+    <main
+      className="min-h-screen bg-background text-foreground"
+      style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="e43702f86d" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-style-dynamic="*"
+    >
+      <AppHeader
+        tab={tab}
+        onTabChange={setTab}
+        hasData={hasData}
+        fileName={data.fileName}
+        traceCount={data.traces.length}
+        onImportFile={handleImport}
+        onExport={handleExport}
+      />
+      <input
+        ref={fileRef}
+        type="file"
+        accept=".csv,text/csv"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          if (file) handleImport(file)
+          e.target.value = ""
+        }} data-oid="96610568e0"
+      />
+
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-ds-md px-ds-xl py-ds-xl" data-oid="fa3be5d282" data-oid-text-editable="false" data-oid-text-source="expression:0c654aeae22a|expression:459d096f8997|expression:e2f237c37b68">
+        {!store.storageOk && (
+          <div role="alert" className="flex items-center gap-ds-sm rounded-lg border border-warning bg-warning px-ds-md py-ds-sm" data-oid="f665327237">
+            <AlertTriangle className="size-4 shrink-0 text-warning-foreground" aria-hidden data-oid="72b940e732" />
+            <p className="type-label text-warning-foreground" data-oid="ca4ef331f1">
+              Browser storage is unavailable or full. Your work is only in memory — export a CSV to keep it.
+            </p>
           </div>
-        ))}
+        )}
+        {notice && (
+          <div role="alert" className="flex items-center justify-between gap-ds-sm rounded-lg border border-border bg-muted px-ds-md py-ds-sm" data-oid="8c0e154e6f">
+            <p className="type-label text-foreground" data-oid="d2a63c8284">{notice}</p>
+            <button type="button" aria-label="Dismiss" className="text-muted-foreground hover:text-foreground" onClick={() => setNotice("")} data-oid="cec6edeb4e">
+              <X className="size-4" aria-hidden data-oid="28eaf92530" />
+            </button>
+          </div>
+        )}
+
+        {!hasData ? (
+          <EmptyState
+            onImportClick={() => fileRef.current?.click()}
+            onLoadSample={() => store.replaceAll(SAMPLE_TRACES, [], "sample-traces.csv")}
+          />
+        ) : (
+          <div role="tabpanel" data-oid="2a2675c732" data-oid-text-editable="false" data-oid-text-source="expression:dd5fd6258a63|expression:014968f19b39|expression:537a38b3c7a8|expression:b1f26c109af4">
+            {tab === "review" && <ReviewTab store={store} />}
+            {tab === "categories" && (
+              <CategoriesTab
+                store={store}
+                onOpenTrace={(i) => {
+                  store.setIndex(i)
+                  setTab("review")
+                  window.scrollTo({ top: 0 })
+                }}
+              />
+            )}
+            {tab === "compare" && <CompareTab store={store} />}
+            {tab === "summary" && <SummaryTab store={store} />}
+          </div>
+        )}
       </div>
     </main>
-  );
+  )
 }
