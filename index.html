@@ -58,10 +58,12 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 .btn-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
 .btn-ok.active, .btn-ok:hover { background: var(--ok); color: #fff; }
-.btn-minor { background: #ffdf00; border-color: #ffdf00; color: #fff; font-weight: 600; }
-.btn-minor.active, .btn-minor:hover { background: #ffdf00; border-color: #ffdf00; color: #fff; }
-.btn-issue { background: #e03131; border-color: #e03131; color: #fff; font-weight: 600; }
-.btn-issue.active, .btn-issue:hover { background: #c92a2a; border-color: #c92a2a; color: #fff; }
+.btn-minor { background: transparent; border-color: #e0b400; color: var(--minor); font-weight: 600; }
+.btn-minor:hover { background: var(--minor-bg); }
+.btn-minor.active { background: #ffdf00; border-color: #ffdf00; color: #1a1a1a; }
+.btn-issue { background: transparent; border-color: #e03131; color: var(--issue); font-weight: 600; }
+.btn-issue:hover { background: var(--issue-bg); }
+.btn-issue.active { background: #e03131; border-color: #e03131; color: #fff; }
 
 /* ── Tabs ── */
 .tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
