@@ -44,6 +44,10 @@ export function useTraceStore() {
     setData({ traces, extraColumns, categories: categoriesFromTraces(traces), fileName, index: 0 })
   }, [])
 
+  const setTraces = useCallback((traces: Trace[]) => {
+    setData((d) => ({ ...d, traces }))
+  }, [])
+
   const clearAll = useCallback(() => setData(EMPTY), [])
 
   const addCategory = useCallback(
@@ -92,6 +96,7 @@ export function useTraceStore() {
     updateTrace,
     setIndex,
     replaceAll,
+    setTraces,
     clearAll,
     addCategory,
     renameCategory,

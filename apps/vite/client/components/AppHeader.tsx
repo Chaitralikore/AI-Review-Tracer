@@ -11,11 +11,13 @@ type Props = {
   fileName: string
   traceCount: number
   onImportFile: (file: File) => void
+  onImportV2File: (file: File) => void
   onExport: () => void
 }
 
-export function AppHeader({ tab, onTabChange, hasData, fileName, traceCount, onImportFile, onExport }: Props) {
+export function AppHeader({ tab, onTabChange, hasData, fileName, traceCount, onImportFile, onImportV2File, onExport }: Props) {
   const fileRef = useRef<HTMLInputElement>(null)
+  const v2FileRef = useRef<HTMLInputElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
   const dark = resolvedTheme === "dark"
 
@@ -45,6 +47,21 @@ export function AppHeader({ tab, onTabChange, hasData, fileName, traceCount, onI
           <button type="button" className="ds-button ds-button-secondary" onClick={() => fileRef.current?.click()} data-oid="6411be0541">
             <Upload className="size-4" aria-hidden data-oid="c623283be2" />
             Import CSV
+          </button>
+          <input
+            ref={v2FileRef}
+            type="file"
+            accept=".csv,text/csv"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) onImportV2File(file)
+              e.target.value = ""
+            }} data-oid="55b5b335ff"
+          />
+          <button type="button" className="ds-button ds-button-secondary" onClick={() => v2FileRef.current?.click()} disabled={!hasData} data-oid="01d744b32b">
+            <Upload className="size-4" aria-hidden data-oid="2d243fa940" />
+            Import v2 results
           </button>
           <button type="button" className="ds-button ds-button-primary" onClick={onExport} disabled={!hasData} data-oid="b2e1f6cd44">
             <Download className="size-4" aria-hidden data-oid="6d9b7d0325" />

@@ -121,7 +121,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
           </p>
         </article>
 
-        <aside className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg lg:col-span-2 xl:sticky xl:top-32 xl:col-span-1" data-oid="892fa670e4" data-oid-text-editable="false" data-oid-text-source="element:fieldset|element:div|expression:74011e985dfe|element:div">
+        <aside className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg lg:col-span-2 xl:sticky xl:top-32 xl:col-span-1" data-oid="892fa670e4" data-oid-text-editable="false" data-oid-text-source="element:fieldset|element:div|expression:8ca7a1c112cd|element:div">
           <fieldset className="flex flex-col gap-ds-sm" data-oid="56532fa9f7">
             <legend className="type-label mb-ds-sm text-foreground" data-oid="134866033b">Status</legend>
             <div className="flex gap-ds-sm" data-oid="7c8c32159a">

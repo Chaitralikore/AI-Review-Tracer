@@ -123,24 +123,88 @@ export function parseCSV(input: string): string[][] {
   return rows.filter((r) => !(r.length === 1 && r[0].trim() === ""))
 }
 
+const HEADER_ALIASES: Record<string, string> = {
+  input_thread: "input",
+}
+
+/** Trim, lowercase, spaces/hyphens -> underscores, then map aliases. Unknown/blank headers -> "". */
+export function normalizeHeader(h: string, allowed: readonly string[] = COLUMNS): string {
+  const base = h
+    .replace(/^﻿/, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_")
+  const key = HEADER_ALIASES[base] ?? base
+  return allowed.includes(key) ? key : ""
+}
+
+/** Derive a status from the note: "OK" exactly, or a note starting with "Minor" / "Issue". */
+export function statusFromNote(note: string | undefined): string {
+  const n = (note ?? "").trim()
+  if (n.toLowerCase() === "ok") return "OK"
+  if (/^minor/i.test(n)) return "Minor"
+  if (/^issue/i.test(n)) return "Issue"
+  return ""
+}
+
 export function rowsToTraces(rows: string[][]): { traces: Trace[]; extraColumns: string[] } {
   if (rows.length === 0) return { traces: [], extraColumns: [] }
-  const header = rows[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, "_"))
-  const known = new Set<string>(COLUMNS)
-  const extraColumns = Array.from(new Set(header.filter((h) => h && !known.has(h))))
+  const header = rows[0].map((h) => normalizeHeader(h))
   const traces = rows.slice(1).map((r, idx) => {
     const t = emptyTrace()
     header.forEach((h, j) => {
-      if (h) t[h] = r[j] ?? ""
+      if (h && (r[j] ?? "") !== "") t[h] = r[j] ?? ""
     })
     if (!t.id.trim()) t.id = String(idx + 1)
-    t.status = normalizeStatus(t.status)
+    t.id = t.id.trim()
+    t.status = normalizeStatus(t.status) || statusFromNote(t.note)
     t.cause = normalizeCause(t.cause)
     t.v2_verdict = normalizeVerdict(t.v2_verdict)
     t.category = t.category.trim()
     return t
   })
-  return { traces, extraColumns }
+  return { traces, extraColumns: [] }
+}
+
+const V2_COLUMNS = ["id", "v2_output", "v2_verdict", "v1_output"] as const
+
+/** Merge a second CSV (id, v2_output, v2_verdict; v1_output ignored) into traces by id. */
+export function mergeV2Rows(
+  rows: string[][],
+  traces: Trace[],
+): { traces: Trace[]; merged: number; missing: string[]; error?: string } {
+  if (rows.length === 0) return { traces, merged: 0, missing: [], error: "The file is empty." }
+  const header = rows[0].map((h) => normalizeHeader(h, V2_COLUMNS))
+  const idCol = header.indexOf("id")
+  if (idCol < 0) return { traces, merged: 0, missing: [], error: "The v2 file needs an id column." }
+  const outCol = header.indexOf("v2_output")
+  const verdictCol = header.indexOf("v2_verdict")
+  if (outCol < 0 && verdictCol < 0) {
+    return { traces, merged: 0, missing: [], error: "The v2 file needs a v2_output or v2_verdict column." }
+  }
+  const byId = new Map<string, number>()
+  traces.forEach((t, i) => {
+    const id = t.id.trim()
+    if (id && !byId.has(id)) byId.set(id, i)
+  })
+  const next = traces.slice()
+  const missing: string[] = []
+  let merged = 0
+  rows.slice(1).forEach((r) => {
+    const id = (r[idCol] ?? "").trim()
+    if (!id) return
+    const i = byId.get(id)
+    if (i === undefined) {
+      if (!missing.includes(id)) missing.push(id)
+      return
+    }
+    const patch: Partial<Trace> = {}
+    if (outCol >= 0) patch.v2_output = r[outCol] ?? ""
+    if (verdictCol >= 0) patch.v2_verdict = normalizeVerdict(r[verdictCol])
+    next[i] = { ...next[i], ...patch } as Trace
+    merged++
+  })
+  return { traces: next, merged, missing }
 }
 
 function escapeCell(v: string): string {
