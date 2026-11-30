@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Review Tracer</title>
+<style>
+/* ── Reset & variables ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8f9fa; --bg2: #ffffff; --bg3: #e9ecef;
+  --fg: #212529; --fg2: #495057; --fg3: #868e96;
+  --border: #dee2e6; --accent: #228be6; --accent-hover: #1c7ed6;
+  --ok: #2b8a3e; --ok-bg: #d3f9d8;
+  --minor: #e67700; --minor-bg: #fff3bf;
+  --issue: #c92a2a; --issue-bg: #ffe3e3;
+  --radius: 6px; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1b1e; --bg2: #25262b; --bg3: #2c2e33;
+  --fg: #c1c2c5; --fg2: #909296; --fg3: #5c5f66;
+  --border: #373a40; --accent: #4dabf7; --accent-hover: #74c0fc;
+  --ok: #51cf66; --ok-bg: #2b3a2e;
+  --minor: #fcc419; --minor-bg: #3a3520;
+  --issue: #ff6b6b; --issue-bg: #3a2020;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+html { font-size: 15px; }
+body { font-family: var(--font); background: var(--bg); color: var(--fg); line-height: 1.55; min-height: 100vh; }
+
+/* ── Layout ── */
+.app { max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+}
+header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── Buttons ── */
+button, .btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg2); color: var(--fg); font: inherit; font-size: .875rem;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+button:hover, .btn:hover { background: var(--bg3); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-sm { padding: 4px 10px; font-size: .8125rem; }
+
+.btn-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.btn-ok.active, .btn-ok:hover { background: var(--ok); color: #fff; }
+.btn-minor { background: #ffdf00; border-color: #ffdf00; color: #fff; font-weight: 600; }
+.btn-minor.active, .btn-minor:hover { background: #ffdf00; border-color: #ffdf00; color: #fff; }
+.btn-issue { background: #e03131; border-color: #e03131; color: #fff; font-weight: 600; }
+.btn-issue.active, .btn-issue:hover { background: #c92a2a; border-color: #c92a2a; color: #fff; }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.tab {
+  padding: 8px 20px; border: none; background: none; color: var(--fg2); font: inherit;
+  font-size: .9375rem; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all .15s;
+}
+.tab:hover { color: var(--fg); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab .badge {
+  display: inline-block; background: var(--bg3); color: var(--fg2); font-size: .75rem;
+  padding: 1px 7px; border-radius: 10px; margin-left: 6px; font-weight: 600;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Forms ── */
+input[type="text"], textarea, select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg2); color: var(--fg); font: inherit; font-size: .875rem; transition: border-color .15s;
+}
+input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+textarea { resize: vertical; min-height: 60px; }
+select { cursor: pointer; }
+label { font-size: .8125rem; font-weight: 600; color: var(--fg2); display: block; margin-bottom: 4px; }
+
+/* ── Cards ── */
+.card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+}
+
+/* ── Import panel ── */
+.import-area {
+  border: 2px dashed var(--border); border-radius: var(--radius); padding: 40px;
+  text-align: center; cursor: pointer; transition: border-color .2s; margin-bottom: 16px;
+}
+.import-area:hover, .import-area.dragover { border-color: var(--accent); background: var(--bg3); }
+.import-area p { color: var(--fg2); margin-top: 8px; font-size: .875rem; }
+#file-input, #file-input-v2 { display: none; }
+
+/* ── Review ── */
+.review-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.review-meta .chip {
+  font-size: .8125rem; padding: 3px 10px; border-radius: 12px;
+  background: var(--bg3); color: var(--fg2); font-weight: 500;
+}
+
+.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 800px) { .side-by-side { grid-template-columns: 1fr; } }
+.text-pane { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.text-pane h3 { font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--fg3); margin-bottom: 8px; }
+.text-pane pre {
+  white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;
+  font-family: var(--mono); font-size: .8125rem; line-height: 1.6; color: var(--fg); margin: 0;
+}
+
+.review-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 16px; }
+.review-controls .group { display: flex; flex-direction: column; gap: 4px; }
+.status-btns { display: flex; gap: 6px; }
+
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.nav-bar .counter { font-size: .875rem; color: var(--fg2); font-weight: 500; }
+.validation-msg { color: var(--issue); font-size: .8125rem; margin-top: 4px; min-height: 1.2em; }
+
+/* ── Categories ── */
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .cat-grid { grid-template-columns: 1fr; } }
+.cat-list-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: 6px; cursor: pointer; transition: background .15s;
+}
+.cat-list-item:hover { background: var(--bg3); }
+.cat-list-item .count { font-size: .8125rem; color: var(--fg3); font-weight: 600; }
+.cat-list-item .name { flex: 1; }
+.cat-list-item .del-cat { border: none; background: none; color: var(--fg3); cursor: pointer; font-size: 1rem; padding: 0 4px; }
+.cat-list-item .del-cat:hover { color: var(--issue); }
+.add-cat-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.add-cat-row input { flex: 1; }
+
+.cat-traces-panel { }
+.cat-traces-panel h3 { margin-bottom: 12px; }
+.trace-row { padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 6px; cursor: pointer; }
+.trace-row:hover { background: var(--bg3); }
+.trace-row .trace-id { font-weight: 600; }
+.trace-row .trace-note { font-size: .8125rem; color: var(--fg2); margin-top: 2px; }
+
+/* ── Compare ── */
+.compare-controls { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+
+/* ── Summary ── */
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 700px) { .summary-grid { grid-template-columns: 1fr; } }
+.stat-card { text-align: center; }
+.stat-card .num { font-size: 2rem; font-weight: 700; }
+.stat-card .pct { font-size: .9375rem; color: var(--fg2); }
+.stat-card .lbl { font-size: .8125rem; color: var(--fg3); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
+.stat-ok .num { color: var(--ok); }
+.stat-minor .num { color: var(--minor); }
+.stat-issue .num { color: var(--issue); }
+.sample-note { font-size: .8125rem; color: var(--fg3); font-style: italic; margin-top: 8px; }
+
+/* ── Theme toggle ── */
+.theme-toggle {
+  background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 4px 8px;
+  color: var(--fg2); transition: color .15s;
+}
+.theme-toggle:hover { color: var(--fg); }
+
+/* ── Misc ── */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--fg3); }
+.empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: .4; }
+.toast {
+  position: fixed; bottom: 24px; right: 24px; background: #1a1b1e; color: #f1f3f5;
+  padding: 10px 20px; border-radius: var(--radius); font-size: .875rem; z-index: 999;
+  animation: fadeInUp .3s ease; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+[data-theme="light"] .toast { background: #212529; color: #f8f9fa; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── Header ── -->
+<header>
+  <h1>AI Review Tracer</h1>
+  <div class="header-actions">
+    <button id="btn-import" class="btn-sm">Import CSV</button>
+    <button id="btn-import-v2" class="btn-sm">Import v2 results</button>
+    <button id="btn-export" class="btn-sm">Export CSV</button>
+    <button id="btn-clear" class="btn-sm">Clear Data</button>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme">🌙</button>
+  </div>
+</header>
+<input type="file" id="file-input" accept=".csv">
+<input type="file" id="file-input-v2" accept=".csv">
+<div id="v2-error" class="card hidden" style="border-color:var(--issue); color:var(--issue); display:flex; justify-content:space-between; align-items:center; gap:12px;">
+  <span id="v2-error-text"></span>
+  <button id="v2-error-close" class="btn-sm" style="border-color:var(--issue); color:var(--issue);">×</button>
+</div>
+
+<!-- ── Import area (shown when no data) ── -->
+<div id="import-area" class="import-area">
+  <div style="font-size:2rem;">📂</div>
+  <p><strong>Drop a CSV file here</strong> or click to browse</p>
+  <p>Columns: id, scenario, model, thinking_level, prompt_version, input, output, status, note, category, cause, v2_output, v2_verdict</p>
+</div>
+
+<!-- ── Main UI (hidden until data loaded) ── -->
+<div id="main-ui" class="hidden">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="review">Review <span class="badge" id="badge-review">0</span></button>
+    <button class="tab" data-tab="categories">Categories</button>
+    <button class="tab" data-tab="compare">Compare <span class="badge" id="badge-compare">0</span></button>
+    <button class="tab" data-tab="summary">Summary</button>
+  </div>
+
+  <!-- ── REVIEW ── -->
+  <div class="panel active" id="panel-review">
+    <div class="card">
+      <div class="review-meta" id="review-meta"></div>
+      <div class="side-by-side">
+        <div class="text-pane"><h3>Input</h3><pre id="review-input"></pre></div>
+        <div class="text-pane"><h3>Output</h3><pre id="review-output"></pre></div>
+      </div>
+
+      <div class="review-controls">
+        <div class="group">
+          <label>Status</label>
+          <div class="status-btns">
+            <button class="btn-ok" data-status="OK">OK</button>
+            <button class="btn-minor" data-status="Minor">Minor</button>
+            <button class="btn-issue" data-status="Issue">Issue</button>
+          </div>
+        </div>
+        <div class="group" style="flex:1; min-width:200px;">
+          <label>Note</label>
+          <textarea id="review-note" placeholder="First upstream error only. Be specific." rows="2"></textarea>
+          <div class="validation-msg" id="review-validation"></div>
+        </div>
+        <div class="group" id="category-group">
+          <label>Category</label>
+          <select id="review-category"><option value="">— select —</option></select>
+        </div>
+        <div class="group" id="cause-group">
+          <label>Cause</label>
+          <select id="review-cause">
+            <option value="">— select —</option>
+            <option value="Prompt gap">Prompt gap</option>
+            <option value="Model">Model</option>
+            <option value="Unclear">Unclear</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btn-prev">← Previous</button>
+        <span class="counter" id="trace-counter">1 / 0</span>
+        <button id="btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CATEGORIES ── -->
+  <div class="panel" id="panel-categories">
+    <div class="cat-grid">
+      <div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Categories</h3>
+          <div class="add-cat-row">
+            <input type="text" id="new-cat-input" placeholder="New category name…">
+            <button id="btn-add-cat" class="btn-sm btn-accent">Add</button>
+          </div>
+          <div id="cat-list"></div>
+          <button id="btn-copy-prompt" class="btn-sm" style="margin-top:12px;">📋 Copy categorization prompt</button>
+        </div>
+      </div>
+      <div>
+        <div class="card cat-traces-panel" id="cat-traces-panel">
+          <h3 id="cat-traces-title">Select a category to see traces</h3>
+          <div id="cat-traces-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMPARE ── -->
+  <div class="panel" id="panel-compare">
+    <div class="card" id="compare-card">
+      <div class="review-meta" id="cmp-meta"></div>
+      <div class="side-by-side">
+        <div class="text-pane"><h3>V1 Output</h3><pre id="cmp-v1"></pre></div>
+        <div class="text-pane"><h3>V2 Output</h3><pre id="cmp-v2"></pre></div>
+      </div>
+      <div class="compare-controls">
+        <label style="margin-bottom:0;">V2 Verdict</label>
+        <select id="cmp-verdict" style="width:auto; min-width:180px;">
+          <option value="">— select —</option>
+          <option value="Fixed">Fixed</option>
+          <option value="Same">Same</option>
+          <option value="New problem">New problem</option>
+          <option value="Control held">Control held</option>
+        </select>
+      </div>
+      <div class="nav-bar">
+        <button id="btn-cmp-prev">← Previous</button>
+        <span class="counter" id="cmp-counter">0 / 0</span>
+        <button id="btn-cmp-next">Next →</button>
+      </div>
+    </div>
+    <div class="empty-state hidden" id="compare-empty">
+      <p>No traces with v2_output found.</p>
+    </div>
+  </div>
+
+  <!-- ── SUMMARY ── -->
+  <div class="panel" id="panel-summary">
+    <div class="card">
+      <h3 style="margin-bottom:16px;">Review Summary</h3>
+      <div class="summary-grid">
+        <div class="card stat-card stat-ok">
+          <div class="num" id="sum-ok">0</div>
+          <div class="pct" id="sum-ok-pct">0%</div>
+          <div class="lbl">OK</div>
+        </div>
+        <div class="card stat-card stat-minor">
+          <div class="num" id="sum-minor">0</div>
+          <div class="pct" id="sum-minor-pct">0%</div>
+          <div class="lbl">Minor</div>
+        </div>
+        <div class="card stat-card stat-issue">
+          <div class="num" id="sum-issue">0</div>
+          <div class="pct" id="sum-issue-pct">0%</div>
+          <div class="lbl">Issue</div>
+        </div>
+      </div>
+      <p class="sample-note">Counts come from a hand-written sample.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px;">v1 vs v2</h3>
+      <p id="v2-rerun-count" style="margin-bottom:12px; font-weight:500;">0 traces re-run in v2</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px; font-size:.9375rem;">
+        <span>Fixed: <strong id="v2-fixed">0</strong></span>
+        <span>Same: <strong id="v2-same">0</strong></span>
+        <span>New problem: <strong id="v2-new-problem">0</strong></span>
+        <span>Control held: <strong id="v2-control-held">0</strong></span>
+        <span>Not rated: <strong id="v2-not-rated">0</strong></span>
+      </div>
+      <p class="sample-note">Hand-written sample, one run per thread. v2 was written after seeing these threads, so fixes are not evidence it works on new ones.</p>
+    </div>
+  </div>
+
+</div><!-- /main-ui -->
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════════════
+   State
+   ═══════════════════════════════════════════════ */
+const COLUMNS = ['id','scenario','model','thinking_level','prompt_version','input','output','status','note','category','cause','v2_output','v2_verdict'];
+let traces = [];
+let categories = ['None of the above'];
+let reviewIdx = 0;
+let compareTraces = [];
+let compareIdx = 0;
+
+/* ── Storage helpers ── */
+function saveState() {
+  try { localStorage.setItem('art_traces', JSON.stringify(traces)); } catch(e) { console.warn('localStorage save failed', e); }
+  try { localStorage.setItem('art_categories', JSON.stringify(categories)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const t = localStorage.getItem('art_traces');
+    if (t) traces = JSON.parse(t);
+    const c = localStorage.getItem('art_categories');
+    if (c) { categories = JSON.parse(c); sortCategories(); }
+  } catch(e) { console.warn('localStorage load failed', e); }
+}
+
+/* ═══════════════════════════════════════════════
+   CSV parsing & serialisation
+   ═══════════════════════════════════════════════ */
+const HEADER_ALIASES = {
+  input_thread: 'input'
+};
+
+function normalizeHeader(h) {
+  const norm = (h || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return HEADER_ALIASES[norm] || norm;
+}
+
+function buildColMap(headerRow, allowedCols) {
+  const allowed = new Set(allowedCols);
+  const colMap = {};
+  headerRow.forEach((raw, idx) => {
+    const col = normalizeHeader(raw);
+    if (!col || !allowed.has(col)) return;
+    if (!(col in colMap)) colMap[col] = idx;
+  });
+  return colMap;
+}
+
+function deriveStatusFromNote(note) {
+  const n = (note || '').trim();
+  if (/^ok$/i.test(n)) return 'OK';
+  if (/^minor\b/i.test(n)) return 'Minor';
+  if (/^issue\b/i.test(n)) return 'Issue';
+  return '';
+}
+
+function parseCSV(text) {
+  const clean = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text;
+  const rows = []; let row = []; let cell = ''; let inQ = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (clean[i+1] === '"') { cell += '"'; i++; }
+        else inQ = false;
+      } else cell += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && clean[i+1] === '\n') i++;
+        row.push(cell); cell = '';
+        if (row.length > 1 || row[0] !== '') rows.push(row);
+        row = [];
+      } else cell += ch;
+    }
+  }
+  row.push(cell);
+  if (row.length > 1 || row[0] !== '') rows.push(row);
+  return rows;
+}
+
+function csvEscape(v) {
+  const s = v == null ? '' : String(v);
+  if (s.includes(',') || s.includes('"') || s.includes('\n') || s.includes('\r'))
+    return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function tracesToCSV() {
+  const header = COLUMNS.map(csvEscape).join(',');
+  const rows = traces.map(t => COLUMNS.map(c => csvEscape(t[c] || '')).join(','));
+  return header + '\n' + rows.join('\n');
+}
+
+function showV2Error(msg) {
+  $('v2-error-text').textContent = msg;
+  $('v2-error').classList.remove('hidden');
+}
+
+function hideV2Error() {
+  $('v2-error').classList.add('hidden');
+  $('v2-error-text').textContent = '';
+}
+
+function importCSV(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) { toast('CSV has no data rows'); return; }
+  const colMap = buildColMap(rows[0], COLUMNS);
+  traces = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (r.every(c => !c.trim())) continue;
+    const t = {};
+    COLUMNS.forEach(c => {
+      t[c] = c in colMap && colMap[c] < r.length ? r[colMap[c]].trim() : '';
+    });
+    if (!t.id) t.id = String(traces.length + 1);
+    if (!t.status && t.note) {
+      t.status = deriveStatusFromNote(t.note);
+    }
+    traces.push(t);
+  }
+  // Build category list from distinct non-empty values in order of first appearance, plus "None of the above"
+  categories = [];
+  const seen = new Set();
+  traces.forEach(t => {
+    if (t.category && !seen.has(t.category.toLowerCase())) {
+      categories.push(t.category);
+      seen.add(t.category.toLowerCase());
+    }
+  });
+  if (!seen.has('none of the above')) {
+    categories.push('None of the above');
+  }
+  sortCategories();
+  hideV2Error();
+  saveState();
+  reviewIdx = 0;
+  compareTraces = traces.filter(t => t.v2_output);
+  compareIdx = 0;
+  $('cat-traces-title').textContent = 'Select a category to see traces';
+  $('cat-traces-list').innerHTML = '';
+  showMainUI();
+  toast(`Imported ${traces.length} traces`);
+}
+
+function importV2CSV(text) {
+  if (!traces.length) { toast('Import traces CSV first'); return; }
+  const rows = parseCSV(text);
+  if (rows.length < 2) { toast('v2 CSV has no data rows'); return; }
+  const colMap = buildColMap(rows[0], ['id', 'v2_output', 'v2_verdict']);
+  if (!('id' in colMap)) {
+    showV2Error("Import v2 results failed: missing 'id' column.");
+    return;
+  }
+  const byId = new Map();
+  traces.forEach(t => byId.set(String(t.id).trim(), t));
+
+  const missingIds = [];
+  let matched = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (r.every(c => !c.trim())) continue;
+    const id = colMap.id < r.length ? r[colMap.id].trim() : '';
+    if (!id) continue;
+    const target = byId.get(id);
+    if (!target) {
+      missingIds.push(id);
+      continue;
+    }
+    if ('v2_output' in colMap && colMap.v2_output < r.length) {
+      target.v2_output = r[colMap.v2_output].trim();
+    }
+    if ('v2_verdict' in colMap && colMap.v2_verdict < r.length) {
+      const verdict = r[colMap.v2_verdict].trim();
+      if (verdict) target.v2_verdict = verdict;
+    }
+    matched++;
+  }
+
+  saveState();
+  updateBadges();
+  renderCompare();
+  renderReview();
+
+  if (missingIds.length) {
+    showV2Error(`IDs not found: ${missingIds.join(', ')}`);
+  } else {
+    hideV2Error();
+    toast(`Merged v2 results for ${matched} trace(s)`);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Theme
+   ═══════════════════════════════════════════════ */
+function applyTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('theme-toggle').textContent = dark ? '☀️' : '🌙';
+  try { localStorage.setItem('art_theme', dark ? 'dark' : 'light'); } catch(e) {}
+}
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('art_theme'); } catch(e) {}
+  const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(dark);
+}
+document.getElementById('theme-toggle').onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  applyTheme(!isDark);
+};
+
+/* ═══════════════════════════════════════════════
+   UI helpers
+   ═══════════════════════════════════════════════ */
+function $(id) { return document.getElementById(id); }
+function toast(msg) {
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+function showMainUI() {
+  $('import-area').classList.add('hidden');
+  $('main-ui').classList.remove('hidden');
+  updateBadges();
+  renderReview();
+  renderCategories();
+  renderCompare();
+  renderSummary();
+}
+
+function updateBadges() {
+  $('badge-review').textContent = traces.length;
+  compareTraces = traces.filter(t => t.v2_output);
+  $('badge-compare').textContent = compareTraces.length;
+}
+
+/* ── Tabs ── */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    $('panel-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'summary') renderSummary();
+    if (tab.dataset.tab === 'categories') renderCategories();
+    if (tab.dataset.tab === 'compare') renderCompare();
+  });
+});
+
+/* ═══════════════════════════════════════════════
+   REVIEW TAB
+   ═══════════════════════════════════════════════ */
+function renderReview() {
+  if (!traces.length) return;
+  const t = traces[reviewIdx];
+  // Meta chips
+  const meta = $('review-meta');
+  const chips = [];
+  if (t.scenario) chips.push(`Scenario: ${t.scenario}`);
+  if (t.model) chips.push(`Model: ${t.model}`);
+  if (t.thinking_level) chips.push(`Thinking: ${t.thinking_level}`);
+  if (t.prompt_version) chips.push(`Prompt: ${t.prompt_version}`);
+  if (t.id) chips.push(`ID: ${t.id}`);
+  meta.innerHTML = chips.map(c => `<span class="chip">${escHTML(c)}</span>`).join('');
+
+  $('review-input').textContent = t.input || '(empty)';
+  $('review-output').textContent = t.output || '(empty)';
+
+  // Status buttons
+  document.querySelectorAll('.status-btns button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.status === t.status);
+  });
+
+  $('review-note').value = t.note || '';
+  updateCategoryDropdown($('review-category'), t.category);
+  $('review-cause').value = t.cause || '';
+
+  // Show/hide category & cause
+  const needCat = t.status === 'Minor' || t.status === 'Issue';
+  $('category-group').style.display = needCat ? '' : 'none';
+  $('cause-group').style.display = needCat ? '' : 'none';
+
+  $('review-validation').textContent = '';
+  $('trace-counter').textContent = `${reviewIdx + 1} / ${traces.length}`;
+  $('btn-prev').disabled = reviewIdx === 0;
+  $('btn-next').disabled = reviewIdx === traces.length - 1;
+}
+
+function escHTML(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function updateCategoryDropdown(sel, selected) {
+  sel.innerHTML = '<option value="">— select —</option>';
+  categories.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    if (c === selected) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function wordCount(s) { return s.trim().split(/\s+/).filter(w => w.length > 0).length; }
+
+function validateAndSave() {
+  const t = traces[reviewIdx];
+  const note = $('review-note').value.trim();
+  const needCat = t.status === 'Minor' || t.status === 'Issue';
+
+  if (needCat && wordCount(note) < 5) {
+    $('review-validation').textContent = 'Note must be at least 5 words for Minor/Issue.';
+    return false;
+  }
+
+  t.note = note;
+  if (needCat) {
+    t.category = $('review-category').value;
+    t.cause = $('review-cause').value;
+  }
+  $('review-validation').textContent = '';
+  saveState();
+  return true;
+}
+
+// Status buttons
+document.querySelectorAll('.status-btns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!traces.length) return;
+    traces[reviewIdx].status = btn.dataset.status;
+    // Reset validation message on status change
+    $('review-validation').textContent = '';
+    renderReview();
+    saveState();
+  });
+});
+
+// Note auto-save on change
+$('review-note').addEventListener('input', () => {
+  if (!traces.length) return;
+  traces[reviewIdx].note = $('review-note').value;
+  // Clear validation if now valid
+  const t = traces[reviewIdx];
+  const needCat = t.status === 'Minor' || t.status === 'Issue';
+  if (needCat && wordCount($('review-note').value) >= 5) {
+    $('review-validation').textContent = '';
+  }
+  saveState();
+});
+
+$('review-category').addEventListener('change', () => {
+  if (!traces.length) return;
+  traces[reviewIdx].category = $('review-category').value;
+  saveState();
+});
+
+$('review-cause').addEventListener('change', () => {
+  if (!traces.length) return;
+  traces[reviewIdx].cause = $('review-cause').value;
+  saveState();
+});
+
+// Nav
+$('btn-prev').onclick = () => { if (validateAndSave() && reviewIdx > 0) { reviewIdx--; renderReview(); } };
+$('btn-next').onclick = () => { if (validateAndSave() && reviewIdx < traces.length - 1) { reviewIdx++; renderReview(); } };
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  const panel = $('panel-review');
+  if (!panel.classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') $('btn-prev').click();
+  if (e.key === 'ArrowRight') $('btn-next').click();
+});
+
+/* ═══════════════════════════════════════════════
+   CATEGORIES TAB
+   ═══════════════════════════════════════════════ */
+function sortCategories() {
+  categories.sort((a, b) => {
+    if (a === 'None of the above' && b === 'None of the above') return 0;
+    if (a === 'None of the above') return 1;
+    if (b === 'None of the above') return -1;
+    const ma = a.match(/^(\d+)\./);
+    const mb = b.match(/^(\d+)\./);
+    if (ma && mb) return Number(ma[1]) - Number(mb[1]);
+    if (ma) return -1;
+    if (mb) return 1;
+    return 0;
+  });
+}
+
+function renderCategories() {
+  sortCategories();
+  const list = $('cat-list');
+  const counts = {};
+  categories.forEach(c => counts[c] = 0);
+  traces.forEach(t => { if (t.category && counts.hasOwnProperty(t.category)) counts[t.category]++; });
+
+  list.innerHTML = '';
+  categories.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'cat-list-item';
+    const isDefault = c === 'None of the above';
+    item.innerHTML = `
+      <span class="name">${escHTML(c)}</span>
+      <span class="count">${counts[c] || 0}</span>
+      ${isDefault ? '' : '<button class="del-cat" title="Delete">×</button>'}
+    `;
+    item.addEventListener('click', (e) => {
+      if (e.target.classList.contains('del-cat')) {
+        if (!confirm('Delete this category? Traces keep their note but lose this category.')) return;
+        categories = categories.filter(x => x !== c);
+        traces.forEach(t => { if (t.category === c) t.category = ''; });
+        saveState();
+        renderCategories();
+        renderReview();
+        return;
+      }
+      showCatTraces(c);
+    });
+    list.appendChild(item);
+  });
+}
+
+function showCatTraces(cat) {
+  $('cat-traces-title').textContent = `Traces in "${cat}"`;
+  const list = $('cat-traces-list');
+  const matched = traces.filter(t => t.category === cat);
+  if (!matched.length) {
+    list.innerHTML = '<p style="color:var(--fg3);font-size:.875rem;">No traces in this category.</p>';
+    return;
+  }
+  list.innerHTML = '';
+  matched.forEach(t => {
+    const idx = traces.indexOf(t);
+    const row = document.createElement('div');
+    row.className = 'trace-row';
+    row.innerHTML = `<div class="trace-id">#${escHTML(t.id)}: ${escHTML(t.scenario || '(no scenario)')}</div>
+      <div class="trace-note">${escHTML(t.note || '(no note)')}</div>`;
+    row.addEventListener('click', () => {
+      reviewIdx = idx;
+      document.querySelector('[data-tab="review"]').click();
+    });
+    list.appendChild(row);
+  });
+}
+
+$('btn-add-cat').onclick = () => {
+  const name = $('new-cat-input').value.trim();
+  if (!name) return;
+  if (categories.some(c => c.toLowerCase() === name.toLowerCase())) {
+    toast('Category already exists');
+    return;
+  }
+  categories.push(name);
+  sortCategories();
+  $('new-cat-input').value = '';
+  saveState();
+  renderCategories();
+  renderReview(); // update dropdown
+};
+
+$('new-cat-input').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-add-cat').click(); });
+
+$('btn-copy-prompt').onclick = () => {
+  const issues = traces.filter(t => t.status === 'Minor' || t.status === 'Issue');
+  if (!issues.length) { toast('No Minor/Issue traces to include'); return; }
+
+  let prompt = `Below are ${issues.length} issues found during a manual review of AI outputs.\n\n`;
+  prompt += `Current categories: ${categories.join(', ')}\n\n`;
+  prompt += `For each issue, suggest which category fits best. If none fit, suggest a new category name.\n\n`;
+  prompt += `---\n\n`;
+
+  issues.forEach(t => {
+    prompt += `ID: ${t.id}\n`;
+    prompt += `Status: ${t.status}\n`;
+    prompt += `Scenario: ${t.scenario || '(none)'}\n`;
+    prompt += `Note: ${t.note || '(none)'}\n`;
+    if (t.category) prompt += `Current category: ${t.category}\n`;
+    prompt += `\n`;
+  });
+
+  navigator.clipboard.writeText(prompt).then(() => toast('Prompt copied to clipboard'));
+};
+
+/* ═══════════════════════════════════════════════
+   COMPARE TAB
+   ═══════════════════════════════════════════════ */
+function renderCompare() {
+  compareTraces = traces.filter(t => t.v2_output);
+  if (!compareTraces.length) {
+    $('compare-card').classList.add('hidden');
+    $('compare-empty').classList.remove('hidden');
+    return;
+  }
+  $('compare-card').classList.remove('hidden');
+  $('compare-empty').classList.add('hidden');
+
+  if (compareIdx >= compareTraces.length) compareIdx = compareTraces.length - 1;
+  const t = compareTraces[compareIdx];
+
+  const chips = [];
+  if (t.id) chips.push(`ID: ${t.id}`);
+  if (t.scenario) chips.push(`Scenario: ${t.scenario}`);
+  if (t.status) chips.push(`Status: ${t.status}`);
+  $('cmp-meta').innerHTML = chips.map(c => `<span class="chip">${escHTML(c)}</span>`).join('');
+
+  $('cmp-v1').textContent = t.output || '(empty)';
+  $('cmp-v2').textContent = t.v2_output || '(empty)';
+  $('cmp-verdict').value = t.v2_verdict || '';
+  $('cmp-counter').textContent = `${compareIdx + 1} / ${compareTraces.length}`;
+  $('btn-cmp-prev').disabled = compareIdx === 0;
+  $('btn-cmp-next').disabled = compareIdx === compareTraces.length - 1;
+}
+
+$('cmp-verdict').addEventListener('change', () => {
+  if (!compareTraces.length) return;
+  compareTraces[compareIdx].v2_verdict = $('cmp-verdict').value;
+  saveState();
+});
+
+$('btn-cmp-prev').onclick = () => { if (compareIdx > 0) { compareIdx--; renderCompare(); } };
+$('btn-cmp-next').onclick = () => { if (compareIdx < compareTraces.length - 1) { compareIdx++; renderCompare(); } };
+
+/* ═══════════════════════════════════════════════
+   SUMMARY TAB
+   ═══════════════════════════════════════════════ */
+function renderSummary() {
+  const annotated = traces.filter(t => t.status);
+  const total = annotated.length;
+  const ok = annotated.filter(t => t.status === 'OK').length;
+  const minor = annotated.filter(t => t.status === 'Minor').length;
+  const issue = annotated.filter(t => t.status === 'Issue').length;
+  const pct = n => total ? (n / total * 100).toFixed(1) + '%' : '—';
+
+  $('sum-ok').textContent = ok;
+  $('sum-ok-pct').textContent = pct(ok);
+  $('sum-minor').textContent = minor;
+  $('sum-minor-pct').textContent = pct(minor);
+  $('sum-issue').textContent = issue;
+  $('sum-issue-pct').textContent = pct(issue);
+
+  const v2Traces = traces.filter(t => t.v2_output);
+  $('v2-rerun-count').textContent = `${v2Traces.length} traces re-run in v2`;
+  $('v2-fixed').textContent = v2Traces.filter(t => t.v2_verdict === 'Fixed').length;
+  $('v2-same').textContent = v2Traces.filter(t => t.v2_verdict === 'Same').length;
+  $('v2-new-problem').textContent = v2Traces.filter(t => t.v2_verdict === 'New problem').length;
+  $('v2-control-held').textContent = v2Traces.filter(t => t.v2_verdict === 'Control held').length;
+  $('v2-not-rated').textContent = v2Traces.filter(t => !t.v2_verdict).length;
+}
+
+/* ═══════════════════════════════════════════════
+   Import / Export
+   ═══════════════════════════════════════════════ */
+// File input
+$('file-input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => importCSV(reader.result);
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+$('btn-import').onclick = () => $('file-input').click();
+$('btn-import-v2').onclick = () => {
+  if (!traces.length) { toast('Import traces CSV first'); return; }
+  $('file-input-v2').click();
+};
+$('file-input-v2').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => importV2CSV(reader.result);
+  reader.readAsText(file);
+  e.target.value = '';
+});
+$('v2-error-close').onclick = hideV2Error;
+
+// Import area
+$('import-area').addEventListener('click', () => $('file-input').click());
+$('import-area').addEventListener('dragover', e => { e.preventDefault(); $('import-area').classList.add('dragover'); });
+$('import-area').addEventListener('dragleave', () => $('import-area').classList.remove('dragover'));
+$('import-area').addEventListener('drop', e => {
+  e.preventDefault();
+  $('import-area').classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) { const r = new FileReader(); r.onload = () => importCSV(r.result); r.readAsText(file); }
+});
+
+// Export
+$('btn-export').onclick = () => {
+  if (!traces.length) { toast('No data to export'); return; }
+  const blob = new Blob([tracesToCSV()], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const d = new Date();
+  a.download = `review_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('CSV exported');
+};
+
+// Clear
+$('btn-clear').onclick = () => {
+  if (!confirm('Clear all data? This cannot be undone.\n\nTip: Export CSV first to keep a backup.')) return;
+  traces = [];
+  categories = ['None of the above'];
+  reviewIdx = 0;
+  compareIdx = 0;
+  hideV2Error();
+  saveState();
+  $('main-ui').classList.add('hidden');
+  $('import-area').classList.remove('hidden');
+  toast('Data cleared');
+};
+
+/* ═══════════════════════════════════════════════
+   Boot
+   ═══════════════════════════════════════════════ */
+initTheme();
+loadState();
+if (traces.length) {
+  compareTraces = traces.filter(t => t.v2_output);
+  showMainUI();
+}
+</script>
+</body>
+</html>
