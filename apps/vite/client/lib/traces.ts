@@ -15,18 +15,26 @@ export const COLUMNS = [
 ] as const
 
 export const CAUSES = ["Prompt gap", "Model", "Unclear"] as const
-export const VERDICTS = ["Fixed", "Same", "New problem"] as const
+export const VERDICTS = ["Fixed", "Same", "New problem", "Control held"] as const
 export const NONE_CATEGORY = "None of the above"
 export const MIN_NOTE_WORDS = 5
+export const NOTE_MESSAGE = "Add at least 5 words describing the first upstream error"
+
+export const DEFAULT_CATEGORIES = [
+  "Shows the person's own date, not the requester's deadline",
+  "Drops a condition or dependency",
+  "Lists a soft offer as a task",
+  "Adds a detail not in the thread",
+]
 
 export type Trace = Record<string, string>
 
 export type AppData = {
   traces: Trace[]
-  extraColumns: string[]
   categories: string[]
   fileName: string
   index: number
+  compareIndex: number
 }
 
 export function emptyTrace(): Trace {
@@ -50,18 +58,19 @@ export function needsNote(t: Trace): boolean {
   return isFlagged(t) && wordCount(t.note) < MIN_NOTE_WORDS
 }
 
+/** Case-insensitive OK / Minor / Issue. Anything else is unrated (""). */
 export function normalizeStatus(v: string | undefined): string {
   const s = (v ?? "").trim().toLowerCase()
-  if (s === "ok" || s === "pass") return "OK"
+  if (s === "ok") return "OK"
   if (s === "minor") return "Minor"
-  if (s === "issue" || s === "fail") return "Issue"
+  if (s === "issue") return "Issue"
   return ""
 }
 
 export function normalizeCause(v: string | undefined): string {
   const raw = (v ?? "").trim()
   const s = raw.toLowerCase().replace(/[_-]/g, " ")
-  if (s === "prompt gap" || s === "prompt") return "Prompt gap"
+  if (s === "prompt gap") return "Prompt gap"
   if (s === "model") return "Model"
   if (s === "unclear") return "Unclear"
   return raw
@@ -72,11 +81,12 @@ export function normalizeVerdict(v: string | undefined): string {
   const s = raw.toLowerCase().replace(/[_-]/g, " ")
   if (s === "fixed") return "Fixed"
   if (s === "same") return "Same"
-  if (s === "new problem" || s === "new") return "New problem"
+  if (s === "new problem") return "New problem"
+  if (s === "control held") return "Control held"
   return raw
 }
 
-/** RFC 4180 style parser: quoted fields, escaped quotes, embedded newlines, BOM. */
+/** Hand-written RFC 4180 parser: quoted fields, commas/newlines in quotes, "" escapes, CRLF, BOM. */
 export function parseCSV(input: string): string[][] {
   const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input
   const rows: string[][] = []
@@ -106,16 +116,18 @@ export function parseCSV(input: string): string[][] {
     } else if (c === ",") {
       row.push(field)
       field = ""
-    } else if (c === "\n") {
+    } else if (c === "\n" || c === "\r") {
       row.push(field)
       rows.push(row)
       row = []
       field = ""
-    } else if (c !== "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++
+    } else {
       field += c
     }
     i++
   }
+  if (inQuotes) throw new Error("A quoted field is never closed.")
   if (field !== "" || row.length > 0) {
     row.push(field)
     rows.push(row)
@@ -127,7 +139,6 @@ const HEADER_ALIASES: Record<string, string> = {
   input_thread: "input",
 }
 
-/** Trim, lowercase, spaces/hyphens -> underscores, then map aliases. Unknown/blank headers -> "". */
 export function normalizeHeader(h: string, allowed: readonly string[] = COLUMNS): string {
   const base = h
     .replace(/^﻿/, "")
@@ -138,99 +149,90 @@ export function normalizeHeader(h: string, allowed: readonly string[] = COLUMNS)
   return allowed.includes(key) ? key : ""
 }
 
-/** Derive a status from the note: "OK" exactly, or a note starting with "Minor" / "Issue". */
-export function statusFromNote(note: string | undefined): string {
-  const n = (note ?? "").trim()
-  if (n.toLowerCase() === "ok") return "OK"
-  if (/^minor/i.test(n)) return "Minor"
-  if (/^issue/i.test(n)) return "Issue"
-  return ""
-}
-
-export function rowsToTraces(rows: string[][]): { traces: Trace[]; extraColumns: string[] } {
-  if (rows.length === 0) return { traces: [], extraColumns: [] }
+export function rowsToTraces(rows: string[][]): Trace[] {
+  if (rows.length < 2) return []
   const header = rows[0].map((h) => normalizeHeader(h))
-  const traces = rows.slice(1).map((r, idx) => {
+  if (!header.some(Boolean)) throw new Error("None of the expected column names were found in the header row.")
+  return rows.slice(1).map((r, idx) => {
     const t = emptyTrace()
     header.forEach((h, j) => {
-      if (h && (r[j] ?? "") !== "") t[h] = r[j] ?? ""
+      if (h) t[h] = r[j] ?? ""
     })
-    if (!t.id.trim()) t.id = String(idx + 1)
-    t.id = t.id.trim()
-    t.status = normalizeStatus(t.status) || statusFromNote(t.note)
+    t.id = t.id.trim() || String(idx + 1)
+    t.status = normalizeStatus(t.status)
     t.cause = normalizeCause(t.cause)
     t.v2_verdict = normalizeVerdict(t.v2_verdict)
     t.category = t.category.trim()
     return t
   })
-  return { traces, extraColumns: [] }
 }
 
-const V2_COLUMNS = ["id", "v2_output", "v2_verdict", "v1_output"] as const
-
-/** Merge a second CSV (id, v2_output, v2_verdict; v1_output ignored) into traces by id. */
+/** Merge a v2 CSV (id, v2_output, optional v2_verdict) into traces by id. */
 export function mergeV2Rows(
   rows: string[][],
   traces: Trace[],
-): { traces: Trace[]; merged: number; missing: string[]; error?: string } {
-  if (rows.length === 0) return { traces, merged: 0, missing: [], error: "The file is empty." }
-  const header = rows[0].map((h) => normalizeHeader(h, V2_COLUMNS))
+): { traces: Trace[]; matched: number; notFound: string[]; error?: string } {
+  if (rows.length < 2) return { traces, matched: 0, notFound: [], error: "The file has no data rows." }
+  const header = rows[0].map((h) => normalizeHeader(h, ["id", "v2_output", "v2_verdict"]))
   const idCol = header.indexOf("id")
-  if (idCol < 0) return { traces, merged: 0, missing: [], error: "The v2 file needs an id column." }
   const outCol = header.indexOf("v2_output")
   const verdictCol = header.indexOf("v2_verdict")
-  if (outCol < 0 && verdictCol < 0) {
-    return { traces, merged: 0, missing: [], error: "The v2 file needs a v2_output or v2_verdict column." }
-  }
+  if (idCol < 0) return { traces, matched: 0, notFound: [], error: "The file needs an id column." }
+  if (outCol < 0) return { traces, matched: 0, notFound: [], error: "The file needs a v2_output column." }
   const byId = new Map<string, number>()
   traces.forEach((t, i) => {
     const id = t.id.trim()
     if (id && !byId.has(id)) byId.set(id, i)
   })
   const next = traces.slice()
-  const missing: string[] = []
-  let merged = 0
+  const notFound: string[] = []
+  let matched = 0
   rows.slice(1).forEach((r) => {
     const id = (r[idCol] ?? "").trim()
     if (!id) return
     const i = byId.get(id)
     if (i === undefined) {
-      if (!missing.includes(id)) missing.push(id)
+      if (!notFound.includes(id)) notFound.push(id)
       return
     }
-    const patch: Partial<Trace> = {}
-    if (outCol >= 0) patch.v2_output = r[outCol] ?? ""
+    const patch: Partial<Trace> = { v2_output: r[outCol] ?? "" }
     if (verdictCol >= 0) patch.v2_verdict = normalizeVerdict(r[verdictCol])
     next[i] = { ...next[i], ...patch } as Trace
-    merged++
+    matched++
   })
-  return { traces: next, merged, missing }
+  return { traces: next, matched, notFound }
 }
 
-function escapeCell(v: string): string {
-  return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v
+function quote(v: string): string {
+  return `"${(v ?? "").replace(/"/g, '""')}"`
 }
 
-export function tracesToCSV(traces: Trace[], extraColumns: string[]): string {
-  const cols = [...COLUMNS, ...extraColumns]
-  const lines = [cols.join(",")]
+/** Exactly the spec columns, every field quoted, UTF-8 BOM, CRLF line endings. */
+export function tracesToCSV(traces: Trace[]): string {
+  const lines = [COLUMNS.map(quote).join(",")]
   traces.forEach((t) => {
-    lines.push(cols.map((c) => escapeCell(t[c] ?? "")).join(","))
+    lines.push(COLUMNS.map((c) => quote(t[c] ?? "")).join(","))
   })
-  return "﻿" + lines.join("\r\n")
+  return "﻿" + lines.join("\r\n") + "\r\n"
 }
 
-export function categoriesFromTraces(traces: Trace[], existing: string[] = []): string[] {
+export function exportFileName(): string {
+  const d = new Date()
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return `ai-review-tracer-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.csv`
+}
+
+export function categoriesFromTraces(traces: Trace[], existing: string[] = DEFAULT_CATEGORIES): string[] {
   const seen = new Set<string>()
   const out: string[] = []
   const push = (c: string) => {
-    const name = c.trim()
+    const name = (c ?? "").trim()
     if (!name || name === NONE_CATEGORY || seen.has(name)) return
     seen.add(name)
     out.push(name)
   }
   existing.forEach(push)
-  traces.forEach((t) => push(t.category ?? ""))
+  traces.forEach((t) => push(t.category))
   return [...out, NONE_CATEGORY]
 }
 
@@ -246,28 +248,33 @@ export function downloadText(filename: string, text: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+/** Returns true if copied. Caller shows a manual-copy textarea on false. */
 export async function copyText(text: string): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    try {
-      const ta = document.createElement("textarea")
-      ta.value = text
-      ta.style.position = "fixed"
-      ta.style.opacity = "0"
-      document.body.appendChild(ta)
-      ta.select()
-      const ok = document.execCommand("copy")
-      ta.remove()
-      return ok
-    } catch {
-      return false
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
     }
+  } catch {
+    // fall through to execCommand
+  }
+  try {
+    const ta = document.createElement("textarea")
+    ta.value = text
+    ta.setAttribute("readonly", "")
+    ta.style.position = "fixed"
+    ta.style.opacity = "0"
+    document.body.appendChild(ta)
+    ta.select()
+    const ok = document.execCommand("copy")
+    ta.remove()
+    return ok
+  } catch {
+    return false
   }
 }
 
-const STORAGE_KEY = "trace-review:v1"
+const STORAGE_KEY = "ai-review-tracer:v1"
 
 export function loadData(): AppData | null {
   try {
@@ -278,10 +285,10 @@ export function loadData(): AppData | null {
     const traces: Trace[] = d.traces.map((t: Trace) => ({ ...emptyTrace(), ...t }))
     return {
       traces,
-      extraColumns: Array.isArray(d.extraColumns) ? d.extraColumns : [],
-      categories: categoriesFromTraces(traces, Array.isArray(d.categories) ? d.categories : []),
+      categories: categoriesFromTraces(traces, Array.isArray(d.categories) ? d.categories : DEFAULT_CATEGORIES),
       fileName: typeof d.fileName === "string" ? d.fileName : "",
       index: Number(d.index) || 0,
+      compareIndex: Number(d.compareIndex) || 0,
     }
   } catch {
     return null
@@ -297,22 +304,27 @@ export function saveData(d: AppData): boolean {
   }
 }
 
+function oneLine(s: string): string {
+  return (s ?? "").trim().replace(/\s+/g, " ")
+}
+
 export function buildCategorizationPrompt(traces: Trace[], categories: string[]): string {
-  const noted = traces.filter((t) => (t.note ?? "").trim())
-  const lines = [
-    "You are helping categorize notes from a manual review of AI output traces.",
-    "Each note describes the first upstream error a reviewer found in one trace.",
+  const flagged = traces.filter(isFlagged)
+  return [
+    "You are categorizing reviewer notes from a manual review of AI output traces.",
+    "Each note describes the first upstream error found in one trace.",
+    "Assign each note to exactly one category from the list below.",
+    `If no category fits, use "${NONE_CATEGORY}".`,
     "",
     "Categories:",
-    ...categories.map((c) => `- ${c}`),
+    ...categories.map((c, i) => `${i + 1}. ${c}`),
     "",
-    `Assign each note exactly one category from the list. If none fits, use "${NONE_CATEGORY}" and suggest a short new category name.`,
-    "If several notes share a theme that no category covers, propose it as a new category.",
+    `Traces (${flagged.length}), formatted as ID – Scenario – Status – Note:`,
+    ...flagged.map((t) => `${oneLine(t.id)} – ${oneLine(t.scenario)} – ${t.status} – ${oneLine(t.note)}`),
     "",
-    "Reply with a table: id | category | suggested_new_category (blank if not needed).",
-    "",
-    `Notes (${noted.length}):`,
-    ...noted.map((t) => `[${t.id}] (${t.status || "Unrated"}) ${t.note.trim().replace(/\s+/g, " ")}`),
-  ]
-  return lines.join("\n")
+    "Output format: one line per trace, exactly",
+    "ID | category name",
+    "with no other text: no headings, numbering, explanations or code fences.",
+    'Exception: if three or more notes share a pattern that no existing category covers, add one separate line at the very end: "Suggested new category: <name>".',
+  ].join("\n")
 }

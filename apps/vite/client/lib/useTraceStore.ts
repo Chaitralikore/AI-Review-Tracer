@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import {
+  DEFAULT_CATEGORIES,
   NONE_CATEGORY,
   categoriesFromTraces,
   loadData,
@@ -8,26 +9,22 @@ import {
   type Trace,
 } from "./traces"
 
-const EMPTY: AppData = { traces: [], extraColumns: [], categories: [NONE_CATEGORY], fileName: "", index: 0 }
+const emptyData = (): AppData => ({
+  traces: [],
+  categories: [...DEFAULT_CATEGORIES, NONE_CATEGORY],
+  fileName: "",
+  index: 0,
+  compareIndex: 0,
+})
 
 export function useTraceStore() {
-  const [data, setData] = useState<AppData>(() => loadData() ?? EMPTY)
+  const [data, setData] = useState<AppData>(() => loadData() ?? emptyData())
   const [storageOk, setStorageOk] = useState(true)
-  const dataRef = useRef(data)
-  dataRef.current = data
 
+  // Save on every change.
   useEffect(() => {
-    const handle = window.setTimeout(() => setStorageOk(saveData(data)), 250)
-    return () => window.clearTimeout(handle)
+    setStorageOk(saveData(data))
   }, [data])
-
-  useEffect(() => {
-    const flush = () => {
-      saveData(dataRef.current)
-    }
-    window.addEventListener("beforeunload", flush)
-    return () => window.removeEventListener("beforeunload", flush)
-  }, [])
 
   const updateTrace = useCallback((index: number, patch: Partial<Trace>) => {
     setData((d) => ({
@@ -40,21 +37,31 @@ export function useTraceStore() {
     setData((d) => ({ ...d, index: Math.max(0, Math.min(d.traces.length - 1, index)) }))
   }, [])
 
-  const replaceAll = useCallback((traces: Trace[], extraColumns: string[], fileName: string) => {
-    setData({ traces, extraColumns, categories: categoriesFromTraces(traces), fileName, index: 0 })
+  const setCompareIndex = useCallback((compareIndex: number) => {
+    setData((d) => ({ ...d, compareIndex: Math.max(0, compareIndex) }))
+  }, [])
+
+  const replaceAll = useCallback((traces: Trace[], fileName: string) => {
+    setData((d) => ({
+      traces,
+      categories: categoriesFromTraces(traces, d.categories),
+      fileName,
+      index: 0,
+      compareIndex: 0,
+    }))
   }, [])
 
   const setTraces = useCallback((traces: Trace[]) => {
     setData((d) => ({ ...d, traces }))
   }, [])
 
-  const clearAll = useCallback(() => setData(EMPTY), [])
+  const clearAll = useCallback(() => setData(emptyData()), [])
 
   const addCategory = useCallback(
     (raw: string): string | null => {
       const name = raw.trim()
       if (!name) return "Enter a category name."
-      if (data.categories.includes(name)) return "That category already exists."
+      if (data.categories.some((c) => c.toLowerCase() === name.toLowerCase())) return "That category already exists."
       setData((d) => {
         const rest = d.categories.filter((c) => c !== NONE_CATEGORY)
         return { ...d, categories: [...rest, name, NONE_CATEGORY] }
@@ -70,7 +77,8 @@ export function useTraceStore() {
       if (from === NONE_CATEGORY) return "This category can't be renamed."
       if (!to) return "Enter a category name."
       if (to === from) return null
-      if (data.categories.includes(to)) return "That category already exists."
+      if (data.categories.some((c) => c !== from && c.toLowerCase() === to.toLowerCase()))
+        return "That category already exists."
       setData((d) => ({
         ...d,
         categories: d.categories.map((c) => (c === from ? to : c)),
@@ -86,7 +94,7 @@ export function useTraceStore() {
     setData((d) => ({
       ...d,
       categories: d.categories.filter((c) => c !== name),
-      traces: d.traces.map((t) => (t.category === name ? { ...t, category: "" } : t)),
+      traces: d.traces.map((t) => (t.category === name ? { ...t, category: NONE_CATEGORY } : t)),
     }))
   }, [])
 
@@ -95,6 +103,7 @@ export function useTraceStore() {
     storageOk,
     updateTrace,
     setIndex,
+    setCompareIndex,
     replaceAll,
     setTraces,
     clearAll,
