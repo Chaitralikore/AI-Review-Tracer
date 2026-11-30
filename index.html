@@ -958,7 +958,7 @@ $('import-area').addEventListener('drop', e => {
 // Export
 $('btn-export').onclick = () => {
   if (!traces.length) { toast('No data to export'); return; }
-  const blob = new Blob([tracesToCSV()], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF' + tracesToCSV()], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
