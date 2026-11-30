@@ -22,7 +22,7 @@ export function AppHeader({ tab, onTabChange, hasData, fileName, traceCount, onI
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background" data-oid="b7649fda30" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-ds-lg px-ds-xl pt-ds-md" data-oid="9f2a4fb189">
-        <div className="flex min-w-0 items-baseline gap-ds-md" data-oid="61c9299c32" data-oid-text-editable="false" data-oid-text-source="element:h1|expression:6a59cea77e00">
+        <div className="flex min-w-0 items-baseline gap-ds-md" data-oid="61c9299c32" data-oid-text-editable="false" data-oid-text-source="element:h1|expression:cfc461feb9ef">
           <h1 className="type-heading text-foreground" data-oid="e18ba33ce2">Trace Review</h1>
           {hasData && (
             <p className="type-caption truncate text-muted-foreground" data-oid="12349b271b" data-oid-text-editable="false" data-oid-text-source="expression:a2d511db9446|text|expression:b53cf775a52b|text">

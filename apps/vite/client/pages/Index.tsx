@@ -76,7 +76,7 @@ export default function Index() {
         }} data-oid="96610568e0"
       />
 
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-ds-md px-ds-xl py-ds-xl" data-oid="fa3be5d282" data-oid-text-editable="false" data-oid-text-source="expression:0c654aeae22a|expression:459d096f8997|expression:e2f237c37b68">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-ds-md px-ds-xl py-ds-xl" data-oid="fa3be5d282" data-oid-text-editable="false" data-oid-text-source="expression:ab28bcc842b9|expression:5939195b4967|expression:cbd7f8659d8a">
         {!store.storageOk && (
           <div role="alert" className="flex items-center gap-ds-sm rounded-lg border border-warning bg-warning px-ds-md py-ds-sm" data-oid="f665327237">
             <AlertTriangle className="size-4 shrink-0 text-warning-foreground" aria-hidden data-oid="72b940e732" />

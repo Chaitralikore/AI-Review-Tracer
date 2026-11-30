@@ -51,7 +51,7 @@ export function CompareTab({ store }: { store: TraceStore }) {
         {items.map(({ t, i }, index) => (
           <li key={index} className="rounded-lg border border-border bg-card" data-oid="8cf0373333" data-oid-shared="true" data-oid-instance-targetable="true">
             <div className="flex flex-wrap items-start justify-between gap-ds-md border-b border-border px-ds-lg py-ds-md" data-oid="9a31e1b2f9" data-oid-shared="true" data-oid-instance-targetable="true">
-              <div className="flex min-w-0 flex-col gap-ds-xs" data-oid="29067c4f51" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:p|element:h3|expression:da5523af75a8">
+              <div className="flex min-w-0 flex-col gap-ds-xs" data-oid="29067c4f51" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:p|element:h3|expression:096a189d4ea3">
                 <p className="flex flex-wrap items-center gap-ds-sm" data-oid="a3cdae0980" data-oid-shared="true" data-oid-instance-targetable="true">
                   <span
                     data-status={t.status}
@@ -73,7 +73,7 @@ export function CompareTab({ store }: { store: TraceStore }) {
                   id={`verdict-${i}`}
                   value={t.v2_verdict}
                   onChange={(e) => updateTrace(i, { v2_verdict: e.target.value })}
-                  className="ds-input w-full" data-oid="580146221e" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:option|expression:394cbe1e0a8b|expression:d7fa902a8b94"
+                  className="ds-input w-full" data-oid="580146221e" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:option|expression:5f4e896a1deb|expression:946b0778e11f"
                 >
                   <option value="" data-oid="1ebb7c9fef" data-oid-shared="true" data-oid-instance-targetable="true">Choose…</option>
                   {VERDICTS.map((v, vi) => (

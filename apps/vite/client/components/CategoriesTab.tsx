@@ -67,7 +67,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
 
   return (
     <section className="grid items-start gap-ds-xl lg:grid-cols-[420px_minmax(0,1fr)]" aria-label="Categories" data-oid="aaf5e392d4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg" data-oid="d822f93e03" data-oid-text-editable="false" data-oid-text-source="element:div|element:form|expression:2178bff5fb9e|element:ul|element:div">
+      <div className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg" data-oid="d822f93e03" data-oid-text-editable="false" data-oid-text-source="element:div|element:form|expression:55cef51cb363|element:ul|element:div">
         <div className="flex flex-col gap-ds-xs" data-oid="f5bf3fa988">
           <h2 className="type-heading text-foreground" data-oid="3ec6b95fa5">Categories</h2>
           <p className="type-body text-muted-foreground" data-oid="bb0d10d378">Group Minor and Issue notes by their first upstream error.</p>
@@ -91,7 +91,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
         </form>
         {error && <p className="type-label -mt-ds-sm text-destructive" data-oid="ea3c930c0c">{error}</p>}
 
-        <ul className="ds-listbox px-ds-xs" data-oid="129811205a" data-oid-text-editable="false" data-oid-text-source="expression:1f8c8e82342f|element:li">
+        <ul className="ds-listbox px-ds-xs" data-oid="129811205a" data-oid-text-editable="false" data-oid-text-source="expression:1bb49709bdd6|element:li">
           {data.categories.map((c, index) => (
             <li key={index} className="flex items-center gap-ds-xs" data-oid="22c9be0a17" data-oid-shared="true" data-oid-instance-targetable="true">
               {editing === c ? (
@@ -175,7 +175,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
         </ul>
 
         <div className="flex flex-col gap-ds-sm border-t border-border pt-ds-lg" data-oid="ea27174a8d">
-          <button type="button" className="ds-button ds-button-primary w-full" onClick={copyPrompt} disabled={noteCount === 0} data-oid="27341f6aa9" data-oid-text-editable="false" data-oid-text-source="expression:6ca68028367d|expression:f45dac0cee56">
+          <button type="button" className="ds-button ds-button-primary w-full" onClick={copyPrompt} disabled={noteCount === 0} data-oid="27341f6aa9" data-oid-text-editable="false" data-oid-text-source="expression:5054efef0d6c|expression:f45dac0cee56">
             {copyState === "ok" ? <Check className="size-4" aria-hidden data-oid="45d918cd5f" /> : <ClipboardCopy className="size-4" aria-hidden data-oid="e662bc5ca5" />}
             {copyState === "ok" ? "Copied to clipboard" : "Copy categorization prompt"}
           </button>
@@ -187,7 +187,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-ds-md" data-oid="b619d8fc93" data-oid-text-editable="false" data-oid-text-source="element:div|expression:3a7eaea551a9">
+      <div className="flex min-w-0 flex-col gap-ds-md" data-oid="b619d8fc93" data-oid-text-editable="false" data-oid-text-source="element:div|expression:b9881caf4ffb">
         <div className="flex items-baseline justify-between gap-ds-md" data-oid="7fa99363d5">
           <h3 className="type-heading break-words text-foreground" data-oid="75d3afbd15">
             {activeSelected === UNCATEGORIZED ? "Flagged, not yet categorized" : activeSelected}

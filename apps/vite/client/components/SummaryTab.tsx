@@ -15,7 +15,7 @@ export function SummaryTab({ store }: { store: TraceStore }) {
   const remaining = traces.length - annotated
 
   return (
-    <section className="mx-auto flex max-w-5xl flex-col gap-ds-xl" aria-label="Summary" data-oid="6745ffc478" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|element:div|element:div|expression:585e4d707596">
+    <section className="mx-auto flex max-w-5xl flex-col gap-ds-xl" aria-label="Summary" data-oid="6745ffc478" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|element:div|element:div|expression:ac4cc886673c">
       <div className="flex flex-col gap-ds-xs" data-oid="8a36a5f9bf">
         <h2 className="type-display text-foreground" data-oid="234ddec886">Summary</h2>
         <p className="type-body text-muted-foreground" data-oid="239cbfce83" data-oid-text-editable="false" data-oid-text-source="expression:bf40af4bf8a8|text|expression:5c0c111fc286|text|expression:398658a601d9|text">

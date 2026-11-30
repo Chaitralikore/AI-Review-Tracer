@@ -121,7 +121,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
           </p>
         </article>
 
-        <aside className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg lg:col-span-2 xl:sticky xl:top-32 xl:col-span-1" data-oid="892fa670e4" data-oid-text-editable="false" data-oid-text-source="element:fieldset|element:div|expression:b22380c8cdfd|element:div">
+        <aside className="flex flex-col gap-ds-lg rounded-lg border border-border bg-card p-ds-lg lg:col-span-2 xl:sticky xl:top-32 xl:col-span-1" data-oid="892fa670e4" data-oid-text-editable="false" data-oid-text-source="element:fieldset|element:div|expression:74011e985dfe|element:div">
           <fieldset className="flex flex-col gap-ds-sm" data-oid="56532fa9f7">
             <legend className="type-label mb-ds-sm text-foreground" data-oid="134866033b">Status</legend>
             <div className="flex gap-ds-sm" data-oid="7c8c32159a">
@@ -167,7 +167,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               aria-describedby="trace-note-help"
               className="ds-input w-full resize-y aria-invalid:border-destructive" data-oid="3148b728cd"
             />
-            <div id="trace-note-help" className="flex items-start justify-between gap-ds-sm" data-oid="2d40631d0f" data-oid-text-editable="false" data-oid-text-source="expression:c3e8dcf14096|element:span">
+            <div id="trace-note-help" className="flex items-start justify-between gap-ds-sm" data-oid="2d40631d0f" data-oid-text-editable="false" data-oid-text-source="expression:bfb300313350|element:span">
               {noteInvalid ? (
                 <p
                   data-blocked={blocked}
@@ -192,7 +192,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
                 id="trace-category"
                 value={trace.category}
                 onChange={(e) => updateTrace(index, { category: e.target.value })}
-                className="ds-input w-full" data-oid="614501884c" data-oid-text-editable="false" data-oid-text-source="element:option|expression:19843ecd33a7|expression:d43f7d904345"
+                className="ds-input w-full" data-oid="614501884c" data-oid-text-editable="false" data-oid-text-source="element:option|expression:14529626e03d|expression:b976d298cff9"
               >
                 <option value="" data-oid="b743d89dae">Choose a category</option>
                 {data.categories.map((c, i) => (
@@ -213,7 +213,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               id="trace-cause"
               value={trace.cause}
               onChange={(e) => updateTrace(index, { cause: e.target.value })}
-              className="ds-input w-full" data-oid="7271119871" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|expression:0b79f0a40636"
+              className="ds-input w-full" data-oid="7271119871" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|expression:038ff2d88f4f"
             >
               <option value="" data-oid="b1ea70e8da">Choose a cause</option>
               <option value="Prompt gap" data-oid="e6d32ec426">Prompt gap</option>
