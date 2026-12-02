@@ -84,7 +84,7 @@ Main file columns: `id, scenario, model, thinking_level, prompt_version, input, 
 
 v2 file columns: `id, v2_output, v2_verdict`. Rows are matched to the main file by `id`.
 
-### Your data
+### Data
 
 Traces and edits are stored in your browser's local storage. Nothing leaves your machine. **Clear Data** wipes it, and clearing your browser data does too, so export regularly.
 
