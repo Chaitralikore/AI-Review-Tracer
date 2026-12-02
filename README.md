@@ -2,7 +2,7 @@
 
 A small browser tool for reviewing AI outputs by hand: read each output, label it, note the first thing that went wrong, group the failures into categories, and count them.
 
-I built it while running my first eval, which tested Gemini 4 Hydrogen on extracting action items from email threads. The method (read traces, write open notes, group them into categories, count) follows the error-analysis process Hamel Husain and Shreya Shankar describe on [Lenny's Podcast](https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill).
+I built it while running my first eval, which tested Gemini 4 Hydrogen on extracting action items from email threads. The method (read traces, write open notes, group them into categories, count) follows the error-analysis process.
 
 **Live tool:** https://chaitralikore.github.io/AI-Review-Tracer/
 
