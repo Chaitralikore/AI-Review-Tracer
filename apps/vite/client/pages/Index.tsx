@@ -110,7 +110,7 @@ export default function Index() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground" data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false">
+    <main className="min-h-screen bg-background bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_24px] text-foreground" data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false">
       <AppHeader
         tab={tab}
         onTabChange={setTab}
