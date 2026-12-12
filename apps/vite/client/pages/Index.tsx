@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react"
-import { useTheme } from "next-themes"
 import { AlertTriangle, X } from "lucide-react"
 import { AppHeader, type Tab } from "../components/AppHeader"
 import { EmptyState } from "../components/EmptyState"
@@ -7,7 +6,6 @@ import { ReviewTab } from "../components/ReviewTab"
 import { CategoriesTab } from "../components/CategoriesTab"
 import { CompareTab } from "../components/CompareTab"
 import { SummaryTab } from "../components/SummaryTab"
-import { DARK_THEME_VARS } from "../lib/theme"
 import { SAMPLE_TRACES } from "../lib/sample"
 import { downloadText, exportFileName, mergeV2Rows, parseCSV, rowsToTraces, tracesToCSV } from "../lib/traces"
 import { useTraceStore } from "../lib/useTraceStore"
@@ -29,7 +27,6 @@ function loadTab(): Tab {
 export default function Index() {
   const store = useTraceStore()
   const { data } = store
-  const { resolvedTheme } = useTheme()
   const [tab, setTab] = useState<Tab>(loadTab)
 
   // Remember the open screen so a refresh returns to it.
@@ -113,7 +110,7 @@ export default function Index() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground" style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-style-dynamic="*">
+    <main className="min-h-screen bg-background text-foreground" data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false">
       <AppHeader
         tab={tab}
         onTabChange={setTab}

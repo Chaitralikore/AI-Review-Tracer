@@ -1,5 +1,4 @@
-import { useTheme } from "next-themes"
-import { Download, FileUp, Moon, Sun, Trash2, Upload } from "lucide-react"
+import { Download, FileUp, Trash2, Upload } from "lucide-react"
 
 export type Tab = "review" | "categories" | "compare" | "summary"
 
@@ -28,8 +27,6 @@ export function AppHeader({
   onExport,
   onClear,
 }: Props) {
-  const { resolvedTheme, setTheme } = useTheme()
-  const dark = resolvedTheme === "dark"
 
   return (
     <header className="sticky top-0 z-30 border-b border-foreground bg-background" data-oid="4faee2de80" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
@@ -62,15 +59,6 @@ export function AppHeader({
           >
             <Trash2 className="size-4" aria-hidden data-oid="6726580eef" />
             Clear Data
-          </button>
-          <button
-            type="button"
-            className="ds-button ds-button-secondary px-ds-sm"
-            onClick={() => setTheme(dark ? "light" : "dark")}
-            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-            title={dark ? "Light theme" : "Dark theme"} data-oid="3e23319598"
-          >
-            {dark ? <Sun className="size-4" aria-hidden data-oid="ad39388979" /> : <Moon className="size-4" aria-hidden data-oid="21966d4610" />}
           </button>
         </div>
       </div>
