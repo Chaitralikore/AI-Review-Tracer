@@ -31,13 +31,7 @@ export function AppHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-foreground bg-background" data-oid="4faee2de80" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-ds-md px-ds-lg pt-ds-md" data-oid="2d27d83ff1">
-        <div className="flex flex-col gap-ds-xs" data-oid="3ac7a5ee3b">
-          <p className="type-caption uppercase text-muted-foreground" data-oid="d19ed09267">Trace workbench / v1.0</p>
-          <div className="flex items-center gap-ds-sm" data-oid="4e16c10784">
-            <span className="type-label rounded-sm bg-primary px-ds-sm py-ds-xs uppercase text-primary-foreground" data-oid="616f961eed">Review</span>
-            <h1 className="type-heading text-foreground" data-oid="50d15feff7">AI Review Tracer</h1>
-          </div>
-        </div>
+        <h1 className="type-heading text-foreground" data-oid="50d15feff7">AI Review Tracer</h1>
         <div className="flex flex-wrap items-center gap-ds-sm" data-oid="10120ad1da">
           <button type="button" className="ds-button ds-button-secondary" onClick={onImportClick} data-oid="6411be0541">
             <Upload className="size-4" aria-hidden data-oid="c623283be2" />
