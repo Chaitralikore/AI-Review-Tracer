@@ -41,7 +41,7 @@ export function CompareTab({ store, onImportV2Click }: Props) {
   const { t, i } = current
 
   return (
-    <section className="flex flex-col gap-ds-lg" aria-label="Compare v1 and v2" data-oid="0537f8ca29" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:64a20c71970f|element:div|element:p|element:nav">
+    <section className="flex flex-col gap-ds-lg" aria-label="Compare v1 and v2" data-oid="0537f8ca29" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:be6231544541|element:div|element:p|element:nav">
       <div className="flex flex-wrap items-end justify-between gap-ds-md" data-oid="aea2edbaec">
         <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="e9a0fe1f52" data-oid-text-editable="false" data-oid-text-source="element:li|expression:9bef12044ef5|element:li">
           <li className="type-caption flex gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="d4e94b4728">
@@ -85,7 +85,7 @@ export function CompareTab({ store, onImportV2Click }: Props) {
       </div>
 
       {t.note.trim() && (
-        <p className="type-label break-words rounded-lg border border-border bg-muted px-ds-md py-ds-sm text-muted-foreground" data-oid="e2b898e320" data-oid-text-editable="false" data-oid-text-source="text|expression:0f1acb2c9119">
+        <p className="type-label break-words rounded-md border border-foreground bg-muted px-ds-md py-ds-sm text-muted-foreground" data-oid="e2b898e320" data-oid-text-editable="false" data-oid-text-source="text|expression:0f1acb2c9119">
           v1 note: {t.note}
         </p>
       )}
@@ -93,13 +93,13 @@ export function CompareTab({ store, onImportV2Click }: Props) {
       <div className="grid items-start gap-ds-md md:grid-cols-2" data-oid="cb0c4a73ef">
         <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="2b439e6b25">
           <h3 className="type-caption border-b border-border px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="35455636af">V1 Output</h3>
-          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="2eb7480981">
+          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md text-card-foreground [overflow-wrap:anywhere]" data-oid="2eb7480981">
             {t.output || "(empty)"}
           </p>
         </article>
         <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="0c72b51ebc">
           <h3 className="type-caption border-b border-border px-ds-md py-ds-sm uppercase text-accent-foreground" data-oid="2292a8b8e3">V2 Output</h3>
-          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="cec4174387">
+          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md text-card-foreground [overflow-wrap:anywhere]" data-oid="cec4174387">
             {t.v2_output}
           </p>
         </article>

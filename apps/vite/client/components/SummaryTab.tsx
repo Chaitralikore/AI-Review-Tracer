@@ -41,17 +41,17 @@ export function SummaryTab({ store }: {store: TraceStore;}) {
           </p>
         </div>
         <div className="grid gap-ds-md md:grid-cols-3" data-oid="73d9507308">
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border border-t-4 border-t-success bg-background p-ds-md" data-oid="0010409f81">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground border-t-4 border-t-success bg-background p-ds-md" data-oid="0010409f81">
             <h3 className="type-label text-muted-foreground" data-oid="0b8e694191">OK</h3>
             <p className="type-display text-foreground" data-oid="4fa805a909">{ok}</p>
             <p className="type-caption text-muted-foreground" data-oid="dcad00b3ae" data-oid-text-editable="false" data-oid-text-source="expression:693f351d5994|text">{pct(ok, annotated)} of annotated</p>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border border-t-4 border-t-warning bg-background p-ds-md" data-oid="e4a685d684">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground border-t-4 border-t-warning bg-background p-ds-md" data-oid="e4a685d684">
             <h3 className="type-label text-muted-foreground" data-oid="4789809b5a">Minor</h3>
             <p className="type-display text-foreground" data-oid="fd3c28e008">{minor}</p>
             <p className="type-caption text-muted-foreground" data-oid="9d2bb810f8" data-oid-text-editable="false" data-oid-text-source="expression:3f3df1c98b7f|text">{pct(minor, annotated)} of annotated</p>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border border-t-4 border-t-destructive bg-background p-ds-md" data-oid="2fe65f3d68">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground border-t-4 border-t-destructive bg-background p-ds-md" data-oid="2fe65f3d68">
             <h3 className="type-label text-muted-foreground" data-oid="62f5b7a991">Issue</h3>
             <p className="type-display text-foreground" data-oid="cbe0974d6e">{issue}</p>
             <p className="type-caption text-muted-foreground" data-oid="f925911a4c" data-oid-text-editable="false" data-oid-text-source="expression:570d1c9e188b|text">{pct(issue, annotated)} of annotated</p>
@@ -66,23 +66,23 @@ export function SummaryTab({ store }: {store: TraceStore;}) {
           <p className="type-label text-muted-foreground" data-oid="6c0d82492e" data-oid-text-editable="false" data-oid-text-source="expression:f07bd0d3c979|text">{rerun.length} traces re-run in v2</p>
         </div>
         <dl className="grid grid-cols-2 gap-ds-md md:grid-cols-5" data-oid="be581ace0f">
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border bg-background p-ds-md" data-oid="3d1a5507cc">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground bg-background p-ds-md" data-oid="3d1a5507cc">
             <dt className="type-label text-muted-foreground" data-oid="317595ea1a">Fixed</dt>
             <dd className="type-display text-foreground" data-oid="8721712a33">{fixed}</dd>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border bg-background p-ds-md" data-oid="5e3587c34f">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground bg-background p-ds-md" data-oid="5e3587c34f">
             <dt className="type-label text-muted-foreground" data-oid="979cbe3125">Same</dt>
             <dd className="type-display text-foreground" data-oid="6c0db37161">{same}</dd>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border bg-background p-ds-md" data-oid="45ac4ecaa7">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground bg-background p-ds-md" data-oid="45ac4ecaa7">
             <dt className="type-label text-muted-foreground" data-oid="ab3cfd4624">New problem</dt>
             <dd className="type-display text-foreground" data-oid="3dd97f83de">{newProblem}</dd>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border bg-background p-ds-md" data-oid="8ea20587e8">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground bg-background p-ds-md" data-oid="8ea20587e8">
             <dt className="type-label text-muted-foreground" data-oid="e826adc711">Control held</dt>
             <dd className="type-display text-foreground" data-oid="e3232e32be">{held}</dd>
           </div>
-          <div className="flex flex-col gap-ds-xs rounded-lg border border-border bg-background p-ds-md" data-oid="a98ba86124">
+          <div className="flex flex-col gap-ds-xs rounded-md border border-foreground bg-background p-ds-md" data-oid="a98ba86124">
             <dt className="type-label text-muted-foreground" data-oid="336cf8ba2a">Not rated</dt>
             <dd className="type-display text-foreground" data-oid="ddbb5dca8e">{notRated}</dd>
           </div>

@@ -226,7 +226,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
               <p className="type-caption shrink-0 text-muted-foreground" data-oid="afb2a80f89" data-oid-text-editable="false" data-oid-text-source="expression:8395723e0d38|text">{listed.length} traces</p>
             </div>
             {listed.length === 0 ? (
-              <p className="type-body rounded-lg border border-dashed border-border px-ds-lg py-ds-xl text-center text-muted-foreground" data-oid="aafee85fdf">
+              <p className="type-body rounded-md border border-dashed border-foreground px-ds-lg py-ds-xl text-center text-muted-foreground" data-oid="aafee85fdf">
                 No traces in this category yet.
               </p>
             ) : (
@@ -236,7 +236,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
                     <button
                       type="button"
                       onClick={() => onOpenTrace(i)}
-                      className="flex w-full flex-col gap-ds-xs rounded-lg border border-border bg-background px-ds-md py-ds-sm text-left hover:border-ring" data-oid="416c0cead7" data-oid-shared="true" data-oid-instance-targetable="true"
+                      className="flex w-full flex-col gap-ds-xs rounded-md border border-border bg-background px-ds-md py-ds-sm text-left hover:border-ring hover:bg-accent" data-oid="416c0cead7" data-oid-shared="true" data-oid-instance-targetable="true"
                     >
                       <span className="flex flex-wrap items-center gap-ds-sm" data-oid="0d2cc06918" data-oid-shared="true" data-oid-instance-targetable="true">
                         <span className="type-caption text-foreground" data-oid="ac65389c51" data-oid-shared="true" data-oid-instance-targetable="true">{t.id}</span>

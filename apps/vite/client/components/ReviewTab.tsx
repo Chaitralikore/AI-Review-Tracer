@@ -78,13 +78,13 @@ export function ReviewTab({ store }: { store: TraceStore }) {
       <div className="grid items-start gap-ds-md md:grid-cols-2" data-oid="0a5b5370a1">
         <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="1d0fc673da">
           <h3 className="type-caption border-b border-foreground px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="55c892709e">Input</h3>
-          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="accd86df41">
+          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md text-card-foreground [overflow-wrap:anywhere]" data-oid="accd86df41">
             {trace.input || "(empty)"}
           </p>
         </article>
         <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="907f027675">
           <h3 className="type-caption border-b border-foreground px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="db744ca459">Output</h3>
-          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="d0471e0d0b">
+          <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md text-card-foreground [overflow-wrap:anywhere]" data-oid="d0471e0d0b">
             {trace.output || "(empty)"}
           </p>
         </article>
