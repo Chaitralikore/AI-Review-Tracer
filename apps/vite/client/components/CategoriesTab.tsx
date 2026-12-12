@@ -87,7 +87,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
 
   return (
     <section className="grid items-start gap-ds-lg lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label="Categories" data-oid="cd9f9cfa1f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-col gap-ds-lg rounded-xl border border-border bg-card p-ds-lg" data-oid="e4945edb89" data-oid-text-editable="false" data-oid-text-source="element:div|element:ol|expression:2e31e38abe7c|element:form|element:div">
+      <div className="flex flex-col gap-ds-lg rounded-md border border-foreground bg-card p-ds-lg" data-oid="e4945edb89" data-oid-text-editable="false" data-oid-text-source="element:div|element:ol|expression:2e31e38abe7c|element:form|element:div">
         <div className="flex flex-col gap-ds-xs" data-oid="7e78ec0707">
           <h2 className="type-heading text-foreground" data-oid="ba4696b2f0">Categories</h2>
           <p className="type-label text-muted-foreground" data-oid="2e80dc1f82">Click a name to view its traces and rename it.</p>
@@ -148,7 +148,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
                 type="button"
                 onClick={() => setSelected(c)}
                 aria-label={`Show ${counts.get(c) ?? 0} traces in ${c}`}
-                className="type-caption shrink-0 rounded-full bg-muted px-ds-sm py-ds-xs text-muted-foreground hover:text-foreground" data-oid="28601b0ae8" data-oid-shared="true" data-oid-instance-targetable="true"
+                className="type-caption shrink-0 rounded-sm bg-muted px-ds-sm py-ds-xs text-muted-foreground hover:text-foreground" data-oid="28601b0ae8" data-oid-shared="true" data-oid-instance-targetable="true"
               >
                 {counts.get(c) ?? 0}
               </button>
@@ -216,7 +216,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-ds-md rounded-xl border border-border bg-card p-ds-lg lg:sticky lg:top-32" data-oid="8d8e166804">
+      <div className="flex min-w-0 flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg lg:sticky lg:top-32" data-oid="8d8e166804">
         {!active ? (
           <p className="type-body py-ds-2xl text-center text-muted-foreground" data-oid="d3da876ae4">Select a category to see traces</p>
         ) : (
@@ -242,7 +242,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
                         <span className="type-caption text-foreground" data-oid="ac65389c51" data-oid-shared="true" data-oid-instance-targetable="true">{t.id}</span>
                         <span
                           data-status={t.status}
-                          className="type-caption rounded-full bg-muted px-ds-sm text-muted-foreground data-[status=Issue]:bg-destructive data-[status=Issue]:text-destructive-foreground data-[status=Minor]:bg-warning data-[status=Minor]:text-warning-foreground data-[status=OK]:bg-success data-[status=OK]:text-success-foreground" data-oid="d154ded66e" data-oid-shared="true" data-oid-instance-targetable="true"
+                          className="type-caption rounded-sm bg-muted px-ds-sm uppercase text-muted-foreground data-[status=Issue]:bg-destructive data-[status=Issue]:text-destructive-foreground data-[status=Minor]:bg-warning data-[status=Minor]:text-warning-foreground data-[status=OK]:bg-success data-[status=OK]:text-success-foreground" data-oid="d154ded66e" data-oid-shared="true" data-oid-instance-targetable="true"
                         >
                           {t.status || "Unrated"}
                         </span>

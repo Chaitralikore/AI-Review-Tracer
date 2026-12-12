@@ -42,33 +42,33 @@ export function ReviewTab({ store }: { store: TraceStore }) {
 
   return (
     <section className="flex flex-col gap-ds-lg" aria-label="Review trace" data-oid="c03ff17705" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="5367dbdb73" data-oid-text-editable="false" data-oid-text-source="expression:d5b46b152bc6|expression:86d7549a85bd|expression:1428d093c44d|expression:113155173e37|expression:3dc34526cfe7">
+      <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="5367dbdb73" data-oid-text-editable="false" data-oid-text-source="expression:5cb903b6c09a|expression:7af1503487ff|expression:702c8284e17a|expression:67a4cf7fc3be|expression:316aa4c01ee4">
         {trace.scenario.trim() && (
-          <li className="type-caption flex max-w-full gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="53a0c54257">
+          <li className="type-caption flex max-w-full gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="53a0c54257">
             <span className="shrink-0 text-muted-foreground" data-oid="992e21734a">Scenario</span>
             <span className="break-words" data-oid="7d0fffaa88">{trace.scenario}</span>
           </li>
         )}
         {trace.model.trim() && (
-          <li className="type-caption flex gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="38b62ffa49">
+          <li className="type-caption flex gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="38b62ffa49">
             <span className="text-muted-foreground" data-oid="968a42075f">Model</span>
             <span data-oid="2711c657c8">{trace.model}</span>
           </li>
         )}
         {trace.thinking_level.trim() && (
-          <li className="type-caption flex gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="b883ba49b9">
+          <li className="type-caption flex gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="b883ba49b9">
             <span className="text-muted-foreground" data-oid="b331c06e79">Thinking level</span>
             <span data-oid="6f9aa2e945">{trace.thinking_level}</span>
           </li>
         )}
         {trace.prompt_version.trim() && (
-          <li className="type-caption flex gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="e690ef7a21">
+          <li className="type-caption flex gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="e690ef7a21">
             <span className="text-muted-foreground" data-oid="62560d8499">Prompt version</span>
             <span data-oid="edf25b16c8">{trace.prompt_version}</span>
           </li>
         )}
         {trace.id.trim() && (
-          <li className="type-caption flex gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="5e0780d55a">
+          <li className="type-caption flex gap-ds-xs rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs uppercase text-foreground" data-oid="5e0780d55a">
             <span className="text-muted-foreground" data-oid="4e1b3f9457">ID</span>
             <span className="break-words" data-oid="15e62910e1">{trace.id}</span>
           </li>
@@ -76,21 +76,21 @@ export function ReviewTab({ store }: { store: TraceStore }) {
       </ul>
 
       <div className="grid items-start gap-ds-md md:grid-cols-2" data-oid="0a5b5370a1">
-        <article className="flex min-w-0 flex-col rounded-xl border border-border bg-card" data-oid="1d0fc673da">
-          <h3 className="type-caption border-b border-border px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="55c892709e">Input</h3>
+        <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="1d0fc673da">
+          <h3 className="type-caption border-b border-foreground px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="55c892709e">Input</h3>
           <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="accd86df41">
             {trace.input || "(empty)"}
           </p>
         </article>
-        <article className="flex min-w-0 flex-col rounded-xl border border-border bg-card" data-oid="907f027675">
-          <h3 className="type-caption border-b border-border px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="db744ca459">Output</h3>
+        <article className="flex min-w-0 flex-col rounded-md border border-foreground bg-card" data-oid="907f027675">
+          <h3 className="type-caption border-b border-foreground px-ds-md py-ds-sm uppercase text-muted-foreground" data-oid="db744ca459">Output</h3>
           <p className="type-body min-w-0 whitespace-pre-wrap p-ds-md font-caption text-card-foreground [overflow-wrap:anywhere]" data-oid="d0471e0d0b">
             {trace.output || "(empty)"}
           </p>
         </article>
       </div>
 
-      <div className="grid gap-ds-lg rounded-xl border border-border bg-card p-ds-lg lg:grid-cols-[auto_minmax(0,1fr)_240px_200px]" data-oid="4bdf0149e4">
+      <div className="grid gap-ds-lg rounded-md border border-foreground bg-card p-ds-lg lg:grid-cols-[auto_minmax(0,1fr)_240px_200px]" data-oid="4bdf0149e4">
         <fieldset className="flex flex-col gap-ds-xs" data-oid="672fc2997c">
           <legend className="ds-field-label mb-ds-xs" data-oid="f7153fbe82">Status</legend>
           <div className="flex gap-ds-sm" data-oid="4e7d99f01c">
@@ -100,7 +100,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               onClick={() => setStatus("OK")}
               className="ds-button ds-button-secondary min-w-20 aria-pressed:border-success aria-pressed:bg-success aria-pressed:text-success-foreground" data-oid="1307394755"
             >
-              <span className="size-2 rounded-full bg-success" aria-hidden data-oid="93d1d416cf" />
+              <span className="size-2 rounded-sm bg-success" aria-hidden data-oid="93d1d416cf" />
               OK
             </button>
             <button
@@ -109,7 +109,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               onClick={() => setStatus("Minor")}
               className="ds-button ds-button-secondary min-w-20 aria-pressed:border-warning aria-pressed:bg-warning aria-pressed:text-warning-foreground" data-oid="29b66e25bd"
             >
-              <span className="size-2 rounded-full bg-warning" aria-hidden data-oid="e3bc18eb76" />
+              <span className="size-2 rounded-sm bg-warning" aria-hidden data-oid="e3bc18eb76" />
               Minor
             </button>
             <button
@@ -118,7 +118,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               onClick={() => setStatus("Issue")}
               className="ds-button ds-button-secondary min-w-20 aria-pressed:border-destructive aria-pressed:bg-destructive aria-pressed:text-destructive-foreground" data-oid="17ebb2aa08"
             >
-              <span className="size-2 rounded-full bg-destructive" aria-hidden data-oid="ecb583330b" />
+              <span className="size-2 rounded-sm bg-destructive" aria-hidden data-oid="ecb583330b" />
               Issue
             </button>
           </div>

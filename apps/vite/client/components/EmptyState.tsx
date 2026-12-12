@@ -25,7 +25,7 @@ export function EmptyState({ onImportClick, onLoadSample }: Props) {
           </button>
         </div>
       </div>
-      <div className="rounded-xl border border-border bg-card p-ds-lg" data-oid="34dd41cbc3">
+      <div className="rounded-md border border-foreground bg-card p-ds-lg" data-oid="34dd41cbc3">
         <h3 className="type-label text-foreground" data-oid="1094155bd8">Expected columns</h3>
         <p className="type-body mt-ds-xs text-muted-foreground" data-oid="ad819e4ae0">
           Any column may be missing. Missing ids are numbered 1, 2, 3…
@@ -34,7 +34,7 @@ export function EmptyState({ onImportClick, onLoadSample }: Props) {
           {COLUMNS.map((c, index) => (
             <li
               key={index}
-              className="type-caption rounded-full border border-border bg-muted px-ds-sm py-ds-xs text-foreground" data-oid="52fb81872e" data-oid-shared="true" data-oid-instance-targetable="true"
+              className="type-caption rounded-sm border border-foreground bg-background px-ds-sm py-ds-xs text-foreground" data-oid="52fb81872e" data-oid-shared="true" data-oid-instance-targetable="true"
             >
               {c}
             </li>

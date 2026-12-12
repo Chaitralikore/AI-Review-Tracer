@@ -33,7 +33,7 @@ export function SummaryTab({ store }: { store: TraceStore }) {
 
   return (
     <section className="flex flex-col gap-ds-lg" aria-label="Summary" data-oid="11ab782b08" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-col gap-ds-md rounded-xl border border-border bg-card p-ds-lg" data-oid="6dbcd400ca">
+      <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="6dbcd400ca">
         <div className="flex flex-wrap items-baseline justify-between gap-ds-sm" data-oid="5e2acc09f4">
           <h2 className="type-heading text-foreground" data-oid="14f9dba8fa">Review Summary</h2>
           <p className="type-label text-muted-foreground" data-oid="515eb731e4" data-oid-text-editable="false" data-oid-text-source="expression:bf40af4bf8a8|text|expression:5c0c111fc286|text">
@@ -60,7 +60,7 @@ export function SummaryTab({ store }: { store: TraceStore }) {
         <p className="type-caption text-muted-foreground" data-oid="66b63dce9c">Counts come from a hand-written sample.</p>
       </div>
 
-      <div className="flex flex-col gap-ds-md rounded-xl border border-border bg-card p-ds-lg" data-oid="4b6bbd162f">
+      <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="4b6bbd162f">
         <div className="flex flex-wrap items-baseline justify-between gap-ds-sm" data-oid="b24dadcd24">
           <h2 className="type-heading text-foreground" data-oid="b8bb10cae6">v1 vs v2</h2>
           <p className="type-label text-muted-foreground" data-oid="6c0d82492e" data-oid-text-editable="false" data-oid-text-source="expression:f07bd0d3c979|text">{rerun.length} traces re-run in v2</p>
@@ -93,7 +93,7 @@ export function SummaryTab({ store }: { store: TraceStore }) {
       </div>
 
       <div className="grid gap-ds-lg md:grid-cols-2" data-oid="1a506906b1">
-        <div className="flex flex-col gap-ds-md rounded-xl border border-border bg-card p-ds-lg" data-oid="34d2b80a2d">
+        <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="34d2b80a2d">
           <h2 className="type-heading text-foreground" data-oid="4364a58156">Minor + Issue by category</h2>
           <ul className="flex flex-col gap-ds-sm" data-oid="06dc9e7bcc">
             {byCategory.map((r, index) => (
@@ -102,14 +102,14 @@ export function SummaryTab({ store }: { store: TraceStore }) {
                   <span className="type-label break-words text-foreground" data-oid="fb58407bed" data-oid-shared="true" data-oid-instance-targetable="true">{r.name}</span>
                   <span className="type-caption text-muted-foreground" data-oid="1099fd3853" data-oid-shared="true" data-oid-instance-targetable="true">{r.n}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-muted" aria-hidden data-oid="5f087ea12e" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="071d525ae3" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
+                <div className="h-1.5 rounded-sm bg-muted" aria-hidden data-oid="5f087ea12e" data-oid-shared="true" data-oid-instance-targetable="true">
+                  <div className="h-full rounded-sm bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="071d525ae3" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
                 </div>
               </li>
             ))}
           </ul>
         </div>
-        <div className="flex flex-col gap-ds-md rounded-xl border border-border bg-card p-ds-lg" data-oid="898a531e03">
+        <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="898a531e03">
           <h2 className="type-heading text-foreground" data-oid="dbd3257080">Minor + Issue by cause</h2>
           <ul className="flex flex-col gap-ds-sm" data-oid="d74571eddc">
             {byCause.map((r, index) => (
@@ -118,8 +118,8 @@ export function SummaryTab({ store }: { store: TraceStore }) {
                   <span className="type-label text-foreground" data-oid="ab075c6843" data-oid-shared="true" data-oid-instance-targetable="true">{r.name}</span>
                   <span className="type-caption text-muted-foreground" data-oid="4790a79397" data-oid-shared="true" data-oid-instance-targetable="true">{r.n}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-muted" aria-hidden data-oid="f7348d0d72" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="d86534ce5d" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
+                <div className="h-1.5 rounded-sm bg-muted" aria-hidden data-oid="f7348d0d72" data-oid-shared="true" data-oid-instance-targetable="true">
+                  <div className="h-full rounded-sm bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="d86534ce5d" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
                 </div>
               </li>
             ))}
