@@ -3,6 +3,7 @@ import {
   DEFAULT_CATEGORIES,
   NONE_CATEGORY,
   categoriesFromTraces,
+  categoryKey,
   loadData,
   saveData,
   type AppData,
@@ -61,7 +62,7 @@ export function useTraceStore() {
     (raw: string): string | null => {
       const name = raw.trim()
       if (!name) return "Enter a category name."
-      if (data.categories.some((c) => c.toLowerCase() === name.toLowerCase())) return "That category already exists."
+      if (data.categories.some((c) => categoryKey(c) === categoryKey(name))) return "That category already exists."
       setData((d) => {
         const rest = d.categories.filter((c) => c !== NONE_CATEGORY)
         return { ...d, categories: [...rest, name, NONE_CATEGORY] }
@@ -77,7 +78,7 @@ export function useTraceStore() {
       if (from === NONE_CATEGORY) return "This category can't be renamed."
       if (!to) return "Enter a category name."
       if (to === from) return null
-      if (data.categories.some((c) => c !== from && c.toLowerCase() === to.toLowerCase()))
+      if (data.categories.some((c) => c !== from && categoryKey(c) === categoryKey(to)))
         return "That category already exists."
       setData((d) => ({
         ...d,

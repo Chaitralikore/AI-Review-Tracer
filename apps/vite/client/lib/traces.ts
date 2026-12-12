@@ -27,6 +27,28 @@ export const DEFAULT_CATEGORIES = [
   "Adds a detail not in the thread",
 ]
 
+/** Comparison key: ignores leading numbering ("1.", "2)"), case, curly quotes, extra spaces and trailing punctuation. */
+export function categoryKey(name: string | undefined): string {
+  return (name ?? "")
+    .replace(/[‘’‛′]/g, "'")
+    .replace(/[“”]/g, '"')
+    .trim()
+    .replace(/^\d+\s*[.):-]\s*/, "")
+    .replace(/[.\s]+$/, "")
+    .replace(/\s+/g, " ")
+    .toLowerCase()
+}
+
+/** Maps a raw category value to its canonical name (one of the fixed defaults or None of the above when it matches). */
+export function canonicalCategory(raw: string | undefined): string {
+  const trimmed = (raw ?? "").trim()
+  if (!trimmed) return ""
+  const key = categoryKey(trimmed)
+  if (key === categoryKey(NONE_CATEGORY)) return NONE_CATEGORY
+  const match = DEFAULT_CATEGORIES.find((c) => categoryKey(c) === key)
+  return match ?? trimmed.replace(/^\d+\s*[.):-]\s*/, "").trim()
+}
+
 export type Trace = Record<string, string>
 
 export type AppData = {
@@ -162,7 +184,7 @@ export function rowsToTraces(rows: string[][]): Trace[] {
     t.status = normalizeStatus(t.status)
     t.cause = normalizeCause(t.cause)
     t.v2_verdict = normalizeVerdict(t.v2_verdict)
-    t.category = t.category.trim()
+    t.category = canonicalCategory(t.category)
     return t
   })
 }
@@ -226,11 +248,14 @@ export function categoriesFromTraces(traces: Trace[], existing: string[] = DEFAU
   const seen = new Set<string>()
   const out: string[] = []
   const push = (c: string) => {
-    const name = (c ?? "").trim()
-    if (!name || name === NONE_CATEGORY || seen.has(name)) return
-    seen.add(name)
+    const name = canonicalCategory(c)
+    const key = categoryKey(name)
+    if (!name || name === NONE_CATEGORY || seen.has(key)) return
+    seen.add(key)
     out.push(name)
   }
+  // Fixed categories always come first, in this order.
+  DEFAULT_CATEGORIES.forEach(push)
   existing.forEach(push)
   traces.forEach((t) => push(t.category))
   return [...out, NONE_CATEGORY]
@@ -282,7 +307,11 @@ export function loadData(): AppData | null {
     if (!raw) return null
     const d = JSON.parse(raw)
     if (!d || !Array.isArray(d.traces)) return null
-    const traces: Trace[] = d.traces.map((t: Trace) => ({ ...emptyTrace(), ...t }))
+    const traces: Trace[] = d.traces.map((t: Trace) => {
+      const merged = { ...emptyTrace(), ...t }
+      merged.category = canonicalCategory(merged.category)
+      return merged
+    })
     return {
       traces,
       categories: categoriesFromTraces(traces, Array.isArray(d.categories) ? d.categories : DEFAULT_CATEGORIES),
