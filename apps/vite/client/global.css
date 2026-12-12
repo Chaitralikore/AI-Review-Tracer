@@ -90,7 +90,7 @@
   --spacing-ds-xl: var(--ds-space-xl);
   --spacing-ds-xs: var(--ds-space-xs);
 
-  --text-body: 0.875rem;
+  --text-body: 0.75rem;
   --text-body--line-height: 1.45;
   --text-body--letter-spacing: normal;
   --font-body: var(--ds-font-archivo);

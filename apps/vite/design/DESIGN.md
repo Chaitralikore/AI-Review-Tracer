@@ -115,7 +115,7 @@ type:
   scale:
     body:
       fontKey: archivo
-      fontSize: 0.875rem
+      fontSize: 0.75rem
       fontStyle: normal
       letterSpacing: normal
       lineHeight: "1.45"
