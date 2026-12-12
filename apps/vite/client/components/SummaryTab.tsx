@@ -1,39 +1,39 @@
-import { CAUSES, isFlagged } from "../lib/traces"
-import type { TraceStore } from "../lib/useTraceStore"
+import { CAUSES, isFlagged } from "../lib/traces";
+import type { TraceStore } from "../lib/useTraceStore";
 
 function pct(n: number, d: number): string {
-  if (d === 0) return "0.0%"
-  return `${((n / d) * 100).toFixed(1)}%`
+  if (d === 0) return "0.0%";
+  return `${(n / d * 100).toFixed(1)}%`;
 }
 
-export function SummaryTab({ store }: { store: TraceStore }) {
-  const { traces, categories } = store.data
-  const ok = traces.filter((t) => t.status === "OK").length
-  const minor = traces.filter((t) => t.status === "Minor").length
-  const issue = traces.filter((t) => t.status === "Issue").length
-  const annotated = ok + minor + issue
+export function SummaryTab({ store }: {store: TraceStore;}) {
+  const { traces, categories } = store.data;
+  const ok = traces.filter((t) => t.status === "OK").length;
+  const minor = traces.filter((t) => t.status === "Minor").length;
+  const issue = traces.filter((t) => t.status === "Issue").length;
+  const annotated = ok + minor + issue;
 
-  const rerun = traces.filter((t) => t.v2_output.trim())
-  const fixed = rerun.filter((t) => t.v2_verdict === "Fixed").length
-  const same = rerun.filter((t) => t.v2_verdict === "Same").length
-  const newProblem = rerun.filter((t) => t.v2_verdict === "New problem").length
-  const held = rerun.filter((t) => t.v2_verdict === "Control held").length
-  const notRated = rerun.length - fixed - same - newProblem - held
+  const rerun = traces.filter((t) => t.v2_output.trim());
+  const fixed = rerun.filter((t) => t.v2_verdict === "Fixed").length;
+  const same = rerun.filter((t) => t.v2_verdict === "Same").length;
+  const newProblem = rerun.filter((t) => t.v2_verdict === "New problem").length;
+  const held = rerun.filter((t) => t.v2_verdict === "Control held").length;
+  const notRated = rerun.length - fixed - same - newProblem - held;
 
-  const flagged = traces.filter(isFlagged)
+  const flagged = traces.filter(isFlagged);
   const byCategory = [...categories, ""].map((c) => ({
     name: c || "No category",
-    n: flagged.filter((t) => (c ? t.category === c : !categories.includes(t.category))).length,
-  }))
+    n: flagged.filter((t) => c ? t.category === c : !categories.includes(t.category)).length
+  }));
   const byCause = [...CAUSES, ""].map((c) => ({
     name: c || "No cause",
-    n: flagged.filter((t) => (c ? t.cause === c : !(CAUSES as readonly string[]).includes(t.cause))).length,
-  }))
-  const maxBar = Math.max(1, ...byCategory.map((r) => r.n), ...byCause.map((r) => r.n))
+    n: flagged.filter((t) => c ? t.cause === c : !(CAUSES as readonly string[]).includes(t.cause)).length
+  }));
+  const maxBar = Math.max(1, ...byCategory.map((r) => r.n), ...byCause.map((r) => r.n));
 
   return (
     <section className="flex flex-col gap-ds-lg" aria-label="Summary" data-oid="11ab782b08" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="6dbcd400ca">
+      <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="6dbcd400ca" style={{ width: "1355px", height: "264px", flexBasis: "264px" }}>
         <div className="flex flex-wrap items-baseline justify-between gap-ds-sm" data-oid="5e2acc09f4">
           <h2 className="type-heading text-foreground" data-oid="14f9dba8fa">Review Summary</h2>
           <p className="type-label text-muted-foreground" data-oid="515eb731e4" data-oid-text-editable="false" data-oid-text-source="expression:bf40af4bf8a8|text|expression:5c0c111fc286|text">
@@ -96,36 +96,36 @@ export function SummaryTab({ store }: { store: TraceStore }) {
         <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="34d2b80a2d">
           <h2 className="type-heading text-foreground" data-oid="4364a58156">Minor + Issue by category</h2>
           <ul className="flex flex-col gap-ds-sm" data-oid="06dc9e7bcc">
-            {byCategory.map((r, index) => (
-              <li key={index} className="flex flex-col gap-ds-xs" data-oid="4c1148b39b" data-oid-shared="true" data-oid-instance-targetable="true">
+            {byCategory.map((r, index) =>
+            <li key={index} className="flex flex-col gap-ds-xs" data-oid="4c1148b39b" data-oid-shared="true" data-oid-instance-targetable="true">
                 <div className="flex items-baseline justify-between gap-ds-sm" data-oid="1a1fb28f01" data-oid-shared="true" data-oid-instance-targetable="true">
                   <span className="type-label break-words text-foreground" data-oid="fb58407bed" data-oid-shared="true" data-oid-instance-targetable="true">{r.name}</span>
                   <span className="type-caption text-muted-foreground" data-oid="1099fd3853" data-oid-shared="true" data-oid-instance-targetable="true">{r.n}</span>
                 </div>
                 <div className="h-1.5 rounded-sm bg-muted" aria-hidden data-oid="5f087ea12e" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <div className="h-full rounded-sm bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="071d525ae3" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
+                  <div className="h-full rounded-sm bg-primary" style={{ width: `${r.n / maxBar * 100}%` }} data-oid="071d525ae3" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
                 </div>
               </li>
-            ))}
+            )}
           </ul>
         </div>
         <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="898a531e03">
           <h2 className="type-heading text-foreground" data-oid="dbd3257080">Minor + Issue by cause</h2>
           <ul className="flex flex-col gap-ds-sm" data-oid="d74571eddc">
-            {byCause.map((r, index) => (
-              <li key={index} className="flex flex-col gap-ds-xs" data-oid="8161415d4d" data-oid-shared="true" data-oid-instance-targetable="true">
+            {byCause.map((r, index) =>
+            <li key={index} className="flex flex-col gap-ds-xs" data-oid="8161415d4d" data-oid-shared="true" data-oid-instance-targetable="true">
                 <div className="flex items-baseline justify-between gap-ds-sm" data-oid="2049c7f978" data-oid-shared="true" data-oid-instance-targetable="true">
                   <span className="type-label text-foreground" data-oid="ab075c6843" data-oid-shared="true" data-oid-instance-targetable="true">{r.name}</span>
                   <span className="type-caption text-muted-foreground" data-oid="4790a79397" data-oid-shared="true" data-oid-instance-targetable="true">{r.n}</span>
                 </div>
                 <div className="h-1.5 rounded-sm bg-muted" aria-hidden data-oid="f7348d0d72" data-oid-shared="true" data-oid-instance-targetable="true">
-                  <div className="h-full rounded-sm bg-primary" style={{ width: `${(r.n / maxBar) * 100}%` }} data-oid="d86534ce5d" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
+                  <div className="h-full rounded-sm bg-primary" style={{ width: `${r.n / maxBar * 100}%` }} data-oid="d86534ce5d" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-style-dynamic="width" />
                 </div>
               </li>
-            ))}
+            )}
           </ul>
         </div>
       </div>
-    </section>
-  )
+    </section>);
+
 }
