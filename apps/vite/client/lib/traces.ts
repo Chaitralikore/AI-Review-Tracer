@@ -70,37 +70,76 @@ export function canonicalCategory(raw: string | undefined): string {
   return trimmed.replace(/^\d+\s*[.):-]\s*/, "").trim()
 }
 
-const CATEGORY_KEYWORDS: string[][] = [
-  ["own date", "requester's deadline", "requester deadline", "their own date", "instead of the deadline"],
-  ["drops a condition", "dropped condition", "dependency", "depends on", "condition dropped", "missing condition"],
-  ["soft offer", "not a clear commitment", "happy to", "offer as a task", "offer listed"],
-  ["not in the thread", "adds a detail", "added detail", "invented", "hallucinat", "not in the source", "not mentioned"],
-]
-
-/** For a Minor/Issue trace with no category, pick the fixed category its note clearly describes. */
-export function inferCategoryFromNote(note: string | undefined): string {
-  const n = categoryKey(note)
-  if (!n) return ""
-  let best = -1
-  let bestScore = 0
-  let tie = false
-  CATEGORY_KEYWORDS.forEach((words, i) => {
-    const score = words.filter((w) => n.includes(w)).length
-    if (score > bestScore) {
-      best = i
-      bestScore = score
-      tie = false
-    } else if (score > 0 && score === bestScore) {
-      tie = true
-    }
-  })
-  return best >= 0 && !tie ? DEFAULT_CATEGORIES[best] : ""
+/** Lowercase, straight quotes, every other punctuation mark (hyphens, colons, slashes…) becomes a space. */
+function matchText(s: string | undefined): string {
+  return ` ${(s ?? "")
+    .replace(/[‘’‛′`]/g, "'")
+    .toLowerCase()
+    .replace(/[^a-z0-9']+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()} `
 }
 
+// [phrase, weight] per fixed category. Strong phrases (3) name the category outright.
+const CATEGORY_KEYWORDS: [string, number][][] = [
+  [
+    ["own date", 3], ["requester's deadline", 3], ["requester deadline", 3], ["requesters deadline", 3],
+    ["instead of the deadline", 2], ["wrong date", 1], ["deadline", 1],
+  ],
+  [
+    ["drops a condition", 3], ["dropped a condition", 3], ["dropped the condition", 3], ["drops the condition", 3],
+    ["condition dropped", 3], ["missing condition", 2], ["dependency", 2], ["depends on", 2], ["conditional", 1],
+    ["only if", 1], ["condition", 1],
+  ],
+  [
+    ["soft offer", 3], ["offer as a task", 3], ["offer listed", 3], ["listed an offer", 3], ["offered", 1],
+    ["not a clear commitment", 2], ["not a commitment", 2], ["happy to", 1], ["offer", 1], ["as a task", 1],
+  ],
+  [
+    ["not in the thread", 3], ["adds a detail", 3], ["added a detail", 3], ["added detail", 3],
+    ["not in the source", 2], ["invented", 2], ["hallucinat", 2], ["made up", 2], ["not mentioned", 1],
+  ],
+]
+
+/** Pick the fixed category a note clearly describes (highest weighted score, no tie). */
+export function inferCategoryFromNote(note: string | undefined): string {
+  const n = matchText(note)
+  if (!n.trim()) return ""
+  const scores = CATEGORY_KEYWORDS.map((words) =>
+    words.reduce((sum, [w, weight]) => (n.includes(` ${matchText(w).trim()}`) ? sum + weight : sum), 0),
+  )
+  const top = Math.max(...scores)
+  if (top <= 0) return ""
+  const winners = scores.filter((s) => s === top).length
+  return winners === 1 ? DEFAULT_CATEGORIES[scores.indexOf(top)] : ""
+}
+
+function isFixedCategory(c: string): boolean {
+  return DEFAULT_CATEGORIES.includes(c)
+}
+
+function looksFlagged(t: Trace): boolean {
+  return isFlagged(t) || /\b(minor|issue)\b/i.test((t.note ?? "").slice(0, 40))
+}
+
+/**
+ * Category on import: a recognised fixed category in the cell wins. When the cell is empty,
+ * unrecognised or "None of the above", fall back to what the note clearly describes.
+ */
 export function resolveCategory(t: Trace): string {
   const c = canonicalCategory(t.category)
-  if (c) return c
-  return isFlagged(t) ? inferCategoryFromNote(t.note) : ""
+  if (isFixedCategory(c)) return c
+  const inferred = looksFlagged(t) ? inferCategoryFromNote(t.note) : ""
+  return inferred || c
+}
+
+/** Category on reload: keep any category the user has (fixed, custom or None); only fill gaps. */
+export function resolveStoredCategory(t: Trace, known: string[]): string {
+  const c = canonicalCategory(t.category)
+  if (isFixedCategory(c) || c === NONE_CATEGORY) return c
+  if (c && known.some((k) => categoryKey(k) === categoryKey(c))) return c
+  const inferred = looksFlagged(t) ? inferCategoryFromNote(t.note) : ""
+  return inferred || c
 }
 
 export type Trace = Record<string, string>
@@ -370,9 +409,10 @@ export function loadData(): AppData | null {
     if (!raw) return null
     const d = JSON.parse(raw)
     if (!d || !Array.isArray(d.traces)) return null
+    const known: string[] = Array.isArray(d.categories) ? d.categories : []
     const traces: Trace[] = d.traces.map((t: Trace) => {
       const merged = { ...emptyTrace(), ...t }
-      merged.category = resolveCategory(merged)
+      merged.category = resolveStoredCategory(merged, known)
       return merged
     })
     return {

@@ -132,7 +132,7 @@ export default function Index() {
 
       {!store.storageOk && (
         <div role="status" className="border-b border-warning bg-warning" data-oid="e0c0e3a9a7">
-          <div className="mx-auto flex max-w-[1200px] items-center gap-ds-sm px-ds-lg py-ds-xs" data-oid="ac8d81921a">
+          <div className="mx-auto flex max-w-[1400px] items-center gap-ds-sm px-ds-lg py-ds-xs" data-oid="ac8d81921a">
             <AlertTriangle className="size-4 shrink-0 text-warning-foreground" aria-hidden data-oid="e62eaa8ba1" />
             <p className="type-label text-warning-foreground" data-oid="866a5bc27d">
               Changes won't persist in this browser (storage unavailable). Use Export CSV to save your work.
@@ -141,7 +141,7 @@ export default function Index() {
         </div>
       )}
 
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-ds-lg px-ds-lg py-ds-lg" data-oid="db6c731754" data-oid-text-editable="false" data-oid-text-source="expression:a04caef92987|expression:c2435d827881">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-ds-lg px-ds-lg py-ds-lg" data-oid="db6c731754" data-oid-text-editable="false" data-oid-text-source="expression:a04caef92987|expression:c2435d827881">
         {notice && (
           <div
             role={notice.kind === "error" ? "alert" : "status"}

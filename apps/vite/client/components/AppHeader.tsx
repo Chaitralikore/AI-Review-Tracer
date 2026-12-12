@@ -33,7 +33,7 @@ export function AppHeader({
 
   return (
     <header className="sticky top-0 z-30 border-b border-foreground bg-background" data-oid="4faee2de80" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-ds-md px-ds-lg pt-ds-md" data-oid="2d27d83ff1">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-ds-md px-ds-lg pt-ds-md" data-oid="2d27d83ff1">
         <div className="flex flex-col gap-ds-xs" data-oid="3ac7a5ee3b">
           <p className="type-caption uppercase text-muted-foreground" data-oid="d19ed09267">Trace workbench / v1.0</p>
           <div className="flex items-center gap-ds-sm" data-oid="4e16c10784">
@@ -74,7 +74,7 @@ export function AppHeader({
           </button>
         </div>
       </div>
-      <div className="mx-auto max-w-[1200px] px-ds-lg pt-ds-md" data-oid="daa40ed8f9">
+      <div className="mx-auto max-w-[1400px] px-ds-lg pt-ds-md" data-oid="daa40ed8f9">
         <div role="tablist" aria-label="Screens" className="ds-tab-list gap-0 border-b-0 pb-ds-md" data-oid="053eabbca0">
           <button
             type="button"
