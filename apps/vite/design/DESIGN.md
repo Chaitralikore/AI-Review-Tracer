@@ -22,7 +22,7 @@ colors:
         "900": 186.7 64.3% 16.5%
     neutral:
       neutral:
-        "100": 48 23.8% 95.9%
+        "100": 0 0% 100%
         "300": 45 9.3% 83.1%
         "500": 42.9 2.9% 52.7%
         "700": 60 2.8% 28.2%
@@ -80,10 +80,10 @@ components:
   menu:
     shadow: sm
 description: "Light, editorial Swiss/industrial operations-tool look for
-  reviewing AI output traces: warm paper-white grid ground, near-black ink and
-  panels, fluorescent yellow for primary actions and highlights, soft cyan for
-  selected states, condensed monospaced uppercase metadata, minimal 0–4px radii
-  and thin 1px dark rules at medium-high density."
+  reviewing AI output traces: pure white flat ground with no texture, near-black
+  ink and panels, fluorescent yellow for primary actions and highlights, soft
+  cyan for selected states, condensed monospaced uppercase metadata, minimal
+  0–4px radii and thin 1px dark rules at medium-high density."
 font:
   archivo:
     cssFamilyName: Archivo
@@ -152,4 +152,4 @@ type:
 version: 1
 ---
 
-Light, editorial Swiss/industrial operations-tool look for reviewing AI output traces: warm paper-white grid ground, near-black ink and panels, fluorescent yellow for primary actions and highlights, soft cyan for selected states, condensed monospaced uppercase metadata, minimal 0–4px radii and thin 1px dark rules at medium-high density.
+Light, editorial Swiss/industrial operations-tool look for reviewing AI output traces: pure white flat ground with no texture, near-black ink and panels, fluorescent yellow for primary actions and highlights, soft cyan for selected states, condensed monospaced uppercase metadata, minimal 0–4px radii and thin 1px dark rules at medium-high density.

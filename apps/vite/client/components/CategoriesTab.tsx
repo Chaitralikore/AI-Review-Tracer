@@ -5,9 +5,26 @@ import type { TraceStore } from "../lib/useTraceStore"
 
 type Props = { store: TraceStore; onOpenTrace: (index: number) => void }
 
+const SELECTED_KEY = "ai-review-tracer:selected-category"
+
 export function CategoriesTab({ store, onOpenTrace }: Props) {
   const { data, addCategory, renameCategory, deleteCategory } = store
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelectedState] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(SELECTED_KEY)
+    } catch {
+      return null
+    }
+  })
+  const setSelected = (name: string | null) => {
+    setSelectedState(name)
+    try {
+      if (name) window.localStorage.setItem(SELECTED_KEY, name)
+      else window.localStorage.removeItem(SELECTED_KEY)
+    } catch {
+      // ignore
+    }
+  }
   const [editing, setEditing] = useState<string | null>(null)
   const [draft, setDraft] = useState("")
   const [newName, setNewName] = useState("")

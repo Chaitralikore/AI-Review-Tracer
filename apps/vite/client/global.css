@@ -9,7 +9,7 @@
 @source '../../../packages/ui/src';
 @custom-variant dark (&:is(.dark *));
 :root {
-  --background: hsl(48 23.8% 95.9%);
+  --background: hsl(0 0% 100%);
   --foreground: hsl(0 0% 8.2%);
   --card: hsl(48 20% 95.1%);
   --card-foreground: hsl(0 0% 8.2%);
@@ -24,12 +24,12 @@
   --accent: hsl(186.9 61.9% 91.8%);
   --accent-foreground: hsl(0 0% 8.2%);
   --destructive: hsl(6.7 74.6% 40.2%);
-  --destructive-foreground: hsl(48 23.8% 95.9%);
+  --destructive-foreground: hsl(0 0% 100%);
   --border: hsl(45 9.3% 83.1%);
   --input: hsl(60 2.8% 28.2%);
   --ring: hsl(0 0% 8.2%);
   --success: hsl(136.1 57.7% 27.8%);
-  --success-foreground: hsl(48 23.8% 95.9%);
+  --success-foreground: hsl(0 0% 100%);
   --warning: hsl(33.4 76.4% 49.8%);
   --warning-foreground: hsl(0 0% 8.2%);
   --radius: 4px;

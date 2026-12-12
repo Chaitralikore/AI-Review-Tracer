@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 import { AlertTriangle, X } from "lucide-react"
 import { AppHeader, type Tab } from "../components/AppHeader"
@@ -14,11 +14,32 @@ import { useTraceStore } from "../lib/useTraceStore"
 
 type Notice = { kind: "error" | "info"; text: string } | null
 
+const TAB_KEY = "ai-review-tracer:tab"
+const TABS: Tab[] = ["review", "categories", "compare", "summary"]
+
+function loadTab(): Tab {
+  try {
+    const v = window.localStorage.getItem(TAB_KEY) as Tab | null
+    return v && TABS.includes(v) ? v : "review"
+  } catch {
+    return "review"
+  }
+}
+
 export default function Index() {
   const store = useTraceStore()
   const { data } = store
   const { resolvedTheme } = useTheme()
-  const [tab, setTab] = useState<Tab>("review")
+  const [tab, setTab] = useState<Tab>(loadTab)
+
+  // Remember the open screen so a refresh returns to it.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TAB_KEY, tab)
+    } catch {
+      // storage unavailable; tab just resets on refresh
+    }
+  }, [tab])
   const [notice, setNotice] = useState<Notice>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const v2FileRef = useRef<HTMLInputElement>(null)
@@ -92,7 +113,7 @@ export default function Index() {
   }
 
   return (
-    <main className="min-h-screen bg-background bg-[linear-gradient(to_right,var(--grid-line,var(--border))_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line,var(--border))_1px,transparent_1px)] bg-[size:24px_24px] text-foreground" style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-style-dynamic="*">
+    <main className="min-h-screen bg-background text-foreground" style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-style-dynamic="*">
       <AppHeader
         tab={tab}
         onTabChange={setTab}

@@ -3,7 +3,7 @@
   "contrast": [
     {
       "pair": "base",
-      "ratio": 16.91,
+      "ratio": 18.28,
       "level": "AAA",
       "advisory": false
     },
@@ -45,13 +45,13 @@
     },
     {
       "pair": "destructive",
-      "ratio": 5.93,
+      "ratio": 6.41,
       "level": "AA",
       "advisory": false
     },
     {
       "pair": "success",
-      "ratio": 5.69,
+      "ratio": 6.15,
       "level": "AA",
       "advisory": true
     },
@@ -63,9 +63,9 @@
     }
   ],
   "warnings": [],
-  "sourceHash": "199f158c4d3d31ac5a962792eb36a5476ae6d34d559b6de944129b7bf6c164dd",
-  "documentHash": "ea7c04e833f6a4c2efc21c1d3dff401c5d5ab584765bd4a70326d791ad0c8083",
-  "compiledHash": "843524f4a10ad78aea7a39a83a7ad7b2cf17df6f001a60fc09fb1f27ab16ca7e",
+  "sourceHash": "e054d7dc9936ed94f1a8d6fd3e043f63ac52c246a71c660cdfb10cb135f7b1dd",
+  "documentHash": "ae22307868545e41ed1e7fdb1e23a9ee6088bdfe2ef74784faf7b3f3abefcc64",
+  "compiledHash": "b50c732a0caebffce72bb664dca0868558168b108d38ff77397f541de5ab0b1c",
   "fontLoadingHash": "d6cf32484a139e0552907a4a51342efff289691ae0fb9f88039427194833cc60",
   "compilerVersion": 1
 }
