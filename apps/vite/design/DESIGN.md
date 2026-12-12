@@ -83,7 +83,7 @@ description: "Light, editorial Swiss/industrial operations-tool look for
   reviewing AI output traces: pure white flat ground with no texture, near-black
   ink and panels, fluorescent yellow for primary actions and highlights, soft
   cyan for selected states, condensed monospaced uppercase metadata, minimal
-  0–4px radii and thin 1px dark rules at medium-high density."
+  0–4px radii and thin 1px dark rules at high, compact density."
 font:
   archivo:
     cssFamilyName: Archivo
@@ -104,12 +104,12 @@ radii:
   sm: 2px
   xl: 4px
 spacing:
-  2xl: 3rem
-  3xl: 4rem
-  lg: 1.5rem
-  md: 1rem
-  sm: 0.5rem
-  xl: 2rem
+  2xl: 2rem
+  3xl: 3rem
+  lg: 1rem
+  md: 0.75rem
+  sm: 0.375rem
+  xl: 1.5rem
   xs: 0.25rem
 type:
   scale:
@@ -127,16 +127,16 @@ type:
       lineHeight: "1.3"
     display:
       fontKey: archivo
-      fontSize: 3.375rem
+      fontSize: 2.25rem
       fontStyle: normal
       letterSpacing: -0.03em
       lineHeight: "1.05"
     heading:
       fontKey: archivo
-      fontSize: 1.375rem
+      fontSize: 1.125rem
       fontStyle: normal
       letterSpacing: -0.015em
-      lineHeight: "1.15"
+      lineHeight: "1.2"
     label:
       fontKey: jetbrains-mono
       fontSize: 0.75rem
@@ -152,4 +152,4 @@ type:
 version: 1
 ---
 
-Light, editorial Swiss/industrial operations-tool look for reviewing AI output traces: pure white flat ground with no texture, near-black ink and panels, fluorescent yellow for primary actions and highlights, soft cyan for selected states, condensed monospaced uppercase metadata, minimal 0–4px radii and thin 1px dark rules at medium-high density.
+Light, editorial Swiss/industrial operations-tool look for reviewing AI output traces: pure white flat ground with no texture, near-black ink and panels, fluorescent yellow for primary actions and highlights, soft cyan for selected states, condensed monospaced uppercase metadata, minimal 0–4px radii and thin 1px dark rules at high, compact density.
