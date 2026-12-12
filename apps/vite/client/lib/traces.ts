@@ -44,9 +44,63 @@ export function canonicalCategory(raw: string | undefined): string {
   const trimmed = (raw ?? "").trim()
   if (!trimmed) return ""
   const key = categoryKey(trimmed)
-  if (key === categoryKey(NONE_CATEGORY)) return NONE_CATEGORY
-  const match = DEFAULT_CATEGORIES.find((c) => categoryKey(c) === key)
-  return match ?? trimmed.replace(/^\d+\s*[.):-]\s*/, "").trim()
+  if (key === categoryKey(NONE_CATEGORY) || key === "none") return NONE_CATEGORY
+  // Bare number ("3", "#3", "Category 3") -> fixed category by position.
+  const num = trimmed.match(/^(?:category|cat)?\s*#?\s*(\d+)\s*[.)]?$/i)
+  if (num) {
+    const c = DEFAULT_CATEGORIES[Number(num[1]) - 1]
+    if (c) return c
+  }
+  const exact = DEFAULT_CATEGORIES.find((c) => categoryKey(c) === key)
+  if (exact) return exact
+  // Close variants: one name contains the other (e.g. "Lists a soft offer as a task (Dev)").
+  if (key.length >= 8) {
+    const partial = DEFAULT_CATEGORIES.find((c) => {
+      const k = categoryKey(c)
+      return key.includes(k) || k.includes(key)
+    })
+    if (partial) return partial
+  }
+  // Leading number plus different wording ("3. Soft offer listed as task") -> by position.
+  const lead = trimmed.match(/^(\d+)\s*[.):-]\s*/)
+  if (lead) {
+    const c = DEFAULT_CATEGORIES[Number(lead[1]) - 1]
+    if (c) return c
+  }
+  return trimmed.replace(/^\d+\s*[.):-]\s*/, "").trim()
+}
+
+const CATEGORY_KEYWORDS: string[][] = [
+  ["own date", "requester's deadline", "requester deadline", "their own date", "instead of the deadline"],
+  ["drops a condition", "dropped condition", "dependency", "depends on", "condition dropped", "missing condition"],
+  ["soft offer", "not a clear commitment", "happy to", "offer as a task", "offer listed"],
+  ["not in the thread", "adds a detail", "added detail", "invented", "hallucinat", "not in the source", "not mentioned"],
+]
+
+/** For a Minor/Issue trace with no category, pick the fixed category its note clearly describes. */
+export function inferCategoryFromNote(note: string | undefined): string {
+  const n = categoryKey(note)
+  if (!n) return ""
+  let best = -1
+  let bestScore = 0
+  let tie = false
+  CATEGORY_KEYWORDS.forEach((words, i) => {
+    const score = words.filter((w) => n.includes(w)).length
+    if (score > bestScore) {
+      best = i
+      bestScore = score
+      tie = false
+    } else if (score > 0 && score === bestScore) {
+      tie = true
+    }
+  })
+  return best >= 0 && !tie ? DEFAULT_CATEGORIES[best] : ""
+}
+
+export function resolveCategory(t: Trace): string {
+  const c = canonicalCategory(t.category)
+  if (c) return c
+  return isFlagged(t) ? inferCategoryFromNote(t.note) : ""
 }
 
 export type Trace = Record<string, string>
@@ -86,6 +140,15 @@ export function normalizeStatus(v: string | undefined): string {
   if (s === "ok") return "OK"
   if (s === "minor") return "Minor"
   if (s === "issue") return "Issue"
+  return ""
+}
+
+/** OK if the note is exactly "OK"; Minor / Issue if the note starts with that word. */
+export function statusFromNote(note: string | undefined): string {
+  const n = (note ?? "").trim()
+  if (/^ok$/i.test(n)) return "OK"
+  if (/^minor\b/i.test(n)) return "Minor"
+  if (/^issue\b/i.test(n)) return "Issue"
   return ""
 }
 
@@ -181,10 +244,10 @@ export function rowsToTraces(rows: string[][]): Trace[] {
       if (h) t[h] = r[j] ?? ""
     })
     t.id = t.id.trim() || String(idx + 1)
-    t.status = normalizeStatus(t.status)
+    t.status = normalizeStatus(t.status) || statusFromNote(t.note)
     t.cause = normalizeCause(t.cause)
     t.v2_verdict = normalizeVerdict(t.v2_verdict)
-    t.category = canonicalCategory(t.category)
+    t.category = resolveCategory(t)
     return t
   })
 }
@@ -309,7 +372,7 @@ export function loadData(): AppData | null {
     if (!d || !Array.isArray(d.traces)) return null
     const traces: Trace[] = d.traces.map((t: Trace) => {
       const merged = { ...emptyTrace(), ...t }
-      merged.category = canonicalCategory(merged.category)
+      merged.category = resolveCategory(merged)
       return merged
     })
     return {
