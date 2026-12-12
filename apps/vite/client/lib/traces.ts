@@ -184,8 +184,9 @@ export function normalizeStatus(v: string | undefined): string {
 
 /** OK if the note is exactly "OK"; Minor / Issue if the note starts with that word. */
 export function statusFromNote(note: string | undefined): string {
-  const n = (note ?? "").trim()
-  if (/^ok$/i.test(n)) return "OK"
+  // Ignore leading quotes, bullets or brackets, e.g. '"Issue: …' or '[Minor] …'.
+  const n = (note ?? "").trim().replace(/^[\s"'“‘\[(*•-]+/, "")
+  if (/^ok[\s.!]*$/i.test(n)) return "OK"
   if (/^minor\b/i.test(n)) return "Minor"
   if (/^issue\b/i.test(n)) return "Issue"
   return ""
@@ -412,6 +413,7 @@ export function loadData(): AppData | null {
     const known: string[] = Array.isArray(d.categories) ? d.categories : []
     const traces: Trace[] = d.traces.map((t: Trace) => {
       const merged = { ...emptyTrace(), ...t }
+      merged.status = normalizeStatus(merged.status) || statusFromNote(merged.note)
       merged.category = resolveStoredCategory(merged, known)
       return merged
     })
