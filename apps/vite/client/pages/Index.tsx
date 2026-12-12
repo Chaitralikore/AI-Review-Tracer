@@ -92,7 +92,7 @@ export default function Index() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground" style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-style-dynamic="*">
+    <main className="min-h-screen bg-background bg-[linear-gradient(to_right,var(--grid-line,var(--border))_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line,var(--border))_1px,transparent_1px)] bg-[size:24px_24px] text-foreground" style={resolvedTheme === "dark" ? DARK_THEME_VARS : undefined} data-oid="fa870659ab" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-style-dynamic="*">
       <AppHeader
         tab={tab}
         onTabChange={setTab}
@@ -141,7 +141,7 @@ export default function Index() {
         </div>
       )}
 
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-ds-lg px-ds-lg py-ds-lg" data-oid="db6c731754" data-oid-text-editable="false" data-oid-text-source="expression:46e993ea73e1|expression:889fd9ae2d6a">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-ds-lg px-ds-lg py-ds-lg" data-oid="db6c731754" data-oid-text-editable="false" data-oid-text-source="expression:a04caef92987|expression:c2435d827881">
         {notice && (
           <div
             role={notice.kind === "error" ? "alert" : "status"}

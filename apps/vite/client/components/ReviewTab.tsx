@@ -42,7 +42,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
 
   return (
     <section className="flex flex-col gap-ds-lg" aria-label="Review trace" data-oid="c03ff17705" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="5367dbdb73" data-oid-text-editable="false" data-oid-text-source="expression:5c0b09efb00d|expression:9cb9c0149a9b|expression:fcaa682d1700|expression:57caec80fac1|expression:44dbaff1d264">
+      <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="5367dbdb73" data-oid-text-editable="false" data-oid-text-source="expression:d5b46b152bc6|expression:86d7549a85bd|expression:1428d093c44d|expression:113155173e37|expression:3dc34526cfe7">
         {trace.scenario.trim() && (
           <li className="type-caption flex max-w-full gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="53a0c54257">
             <span className="shrink-0 text-muted-foreground" data-oid="992e21734a">Scenario</span>
@@ -138,7 +138,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
             aria-describedby="trace-note-help"
             className="ds-input field-sizing-content min-h-24 w-full resize-y aria-invalid:border-destructive" data-oid="061b66fe25"
           />
-          <div id="trace-note-help" className="flex items-start justify-between gap-ds-sm" data-oid="2374f6b0ae" data-oid-text-editable="false" data-oid-text-source="expression:eba82ecf0390|element:span">
+          <div id="trace-note-help" className="flex items-start justify-between gap-ds-sm" data-oid="2374f6b0ae" data-oid-text-editable="false" data-oid-text-source="expression:f2f82f2605c6|element:span">
             {blocked ? (
               <p className="type-label flex items-center gap-ds-xs text-destructive" role="alert" data-oid="b2fb2f322d" data-oid-text-editable="false">
                 <AlertCircle className="size-3.5 shrink-0" aria-hidden data-oid="98e0631d01" />
@@ -153,7 +153,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
           </div>
         </div>
 
-        <div className="ds-field" data-oid="417d845c9c" data-oid-text-editable="false" data-oid-text-source="element:label|expression:da50df5f6c54">
+        <div className="ds-field" data-oid="417d845c9c" data-oid-text-editable="false" data-oid-text-source="element:label|expression:af453b5edbae">
           <label htmlFor="trace-category" className="ds-field-label" data-oid="6b351c9817">
             Category
           </label>
@@ -162,7 +162,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
               id="trace-category"
               value={trace.category}
               onChange={(e) => updateTrace(index, { category: e.target.value })}
-              className="ds-input w-full" data-oid="5c70c6484d" data-oid-text-editable="false" data-oid-text-source="element:option|expression:46f65ff4354a|expression:d43f7d904345"
+              className="ds-input w-full" data-oid="5c70c6484d" data-oid-text-editable="false" data-oid-text-source="element:option|expression:2b503422cc60|expression:d4a21f6b2d00"
             >
               <option value="" data-oid="dc7613ea88">— select —</option>
               {data.categories.map((c, i) => (
@@ -187,7 +187,7 @@ export function ReviewTab({ store }: { store: TraceStore }) {
             id="trace-cause"
             value={trace.cause}
             onChange={(e) => updateTrace(index, { cause: e.target.value })}
-            className="ds-input w-full" data-oid="355385e601" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|expression:0b79f0a40636"
+            className="ds-input w-full" data-oid="355385e601" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|expression:2f98ba24bbe6"
           >
             <option value="" data-oid="765dd5c08f">— select —</option>
             <option value="Prompt gap" data-oid="ad78ce01eb">Prompt gap</option>

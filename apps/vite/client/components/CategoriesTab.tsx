@@ -70,7 +70,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
 
   return (
     <section className="grid items-start gap-ds-lg lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-label="Categories" data-oid="cd9f9cfa1f" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div className="flex flex-col gap-ds-lg rounded-xl border border-border bg-card p-ds-lg" data-oid="e4945edb89" data-oid-text-editable="false" data-oid-text-source="element:div|element:ol|expression:a991739b3bad|element:form|element:div">
+      <div className="flex flex-col gap-ds-lg rounded-xl border border-border bg-card p-ds-lg" data-oid="e4945edb89" data-oid-text-editable="false" data-oid-text-source="element:div|element:ol|expression:2e31e38abe7c|element:form|element:div">
         <div className="flex flex-col gap-ds-xs" data-oid="7e78ec0707">
           <h2 className="type-heading text-foreground" data-oid="ba4696b2f0">Categories</h2>
           <p className="type-label text-muted-foreground" data-oid="2e80dc1f82">Click a name to view its traces and rename it.</p>
@@ -81,7 +81,7 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
             <li
               key={index}
               data-active={active === c}
-              className="flex items-center gap-ds-sm rounded-lg border border-transparent px-ds-sm py-ds-xs hover:bg-muted data-[active=true]:border-border data-[active=true]:bg-accent" data-oid="92c6898ec6" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|expression:657de6ee6c14|element:button|expression:b0ed7ceee5ea"
+              className="flex items-center gap-ds-sm rounded-lg border border-transparent px-ds-sm py-ds-xs hover:bg-muted data-[active=true]:border-border data-[active=true]:bg-accent" data-oid="92c6898ec6" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="element:span|expression:02031db1f211|element:button|expression:4ff889ec61f3"
             >
               <span className="type-caption w-6 shrink-0 text-right text-muted-foreground" data-oid="b5d58214df" data-oid-shared="true" data-oid-instance-targetable="true" data-oid-text-editable="false" data-oid-text-source="expression:e0eb03ee3065|text">{index + 1}.</span>
               {editing === c ? (
@@ -170,8 +170,8 @@ export function CategoriesTab({ store, onOpenTrace }: Props) {
           </button>
         </form>
 
-        <div className="flex flex-col gap-ds-sm border-t border-border pt-ds-lg" data-oid="4adb983cff" data-oid-text-editable="false" data-oid-text-source="element:button|element:p|expression:372f1f878a5d">
-          <button type="button" className="ds-button ds-button-primary w-full" onClick={copyPrompt} disabled={flaggedCount === 0} data-oid="3c8c1b8525" data-oid-text-editable="false" data-oid-text-source="expression:ae93539fe34c|expression:799b8968b361">
+        <div className="flex flex-col gap-ds-sm border-t border-border pt-ds-lg" data-oid="4adb983cff" data-oid-text-editable="false" data-oid-text-source="element:button|element:p|expression:9f5600c6683c">
+          <button type="button" className="ds-button ds-button-primary w-full" onClick={copyPrompt} disabled={flaggedCount === 0} data-oid="3c8c1b8525" data-oid-text-editable="false" data-oid-text-source="expression:5fae29991cca|expression:799b8968b361">
             {copied ? <Check className="size-4" aria-hidden data-oid="f917aa267c" /> : <ClipboardCopy className="size-4" aria-hidden data-oid="ae0a7af960" />}
             {copied ? "Copied" : "Copy categorization prompt"}
           </button>

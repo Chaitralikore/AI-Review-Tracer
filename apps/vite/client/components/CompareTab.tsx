@@ -41,9 +41,9 @@ export function CompareTab({ store, onImportV2Click }: Props) {
   const { t, i } = current
 
   return (
-    <section className="flex flex-col gap-ds-lg" aria-label="Compare v1 and v2" data-oid="0537f8ca29" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:b9ddc0485591|element:div|element:p|element:nav">
+    <section className="flex flex-col gap-ds-lg" aria-label="Compare v1 and v2" data-oid="0537f8ca29" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:div|expression:64a20c71970f|element:div|element:p|element:nav">
       <div className="flex flex-wrap items-end justify-between gap-ds-md" data-oid="aea2edbaec">
-        <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="e9a0fe1f52" data-oid-text-editable="false" data-oid-text-source="element:li|expression:b95737098607|element:li">
+        <ul className="flex flex-wrap items-center gap-ds-sm" aria-label="Trace details" data-oid="e9a0fe1f52" data-oid-text-editable="false" data-oid-text-source="element:li|expression:a2aac5afa2ee|element:li">
           <li className="type-caption flex gap-ds-xs rounded-full border border-border bg-muted px-ds-md py-ds-xs text-foreground" data-oid="d4e94b4728">
             <span className="text-muted-foreground" data-oid="104c175a8a">ID</span>
             <span className="break-words" data-oid="93fc34bbd1">{t.id}</span>
@@ -70,7 +70,7 @@ export function CompareTab({ store, onImportV2Click }: Props) {
             id="v2-verdict"
             value={t.v2_verdict}
             onChange={(e) => updateTrace(i, { v2_verdict: e.target.value })}
-            className="ds-input w-full" data-oid="8c9c00e8a9" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|element:option|expression:a69ece7d0f4f"
+            className="ds-input w-full" data-oid="8c9c00e8a9" data-oid-text-editable="false" data-oid-text-source="element:option|element:option|element:option|element:option|element:option|expression:a083f26be052"
           >
             <option value="" data-oid="d1af126283">— select —</option>
             <option value="Fixed" data-oid="a08ae387dd">Fixed</option>

@@ -2,32 +2,33 @@ import type { CSSProperties } from "react"
 
 /**
  * Dark palette mapped from the design system primitives (neutral / secondary /
- * primary / status scales). Applied as CSS variables on the app root so every
- * semantic utility (bg-background, text-foreground, …) flips together.
+ * primary / tertiary / status scales). Applied as CSS variables on the app root
+ * so every semantic utility (bg-background, text-foreground, …) flips together.
  */
 export const DARK_THEME_VARS = {
-  "--background": "hsl(217.5 16.7% 9.4%)",
-  "--foreground": "hsl(217.5 16.7% 90.6%)",
-  "--card": "hsl(217.5 22.2% 14.1%)",
-  "--card-foreground": "hsl(217.5 16.7% 90.6%)",
-  "--popover": "hsl(217.5 22.2% 14.1%)",
-  "--popover-foreground": "hsl(217.5 16.7% 90.6%)",
-  "--primary": "hsl(222.7 73.7% 80.6%)",
-  "--primary-foreground": "hsl(224.1 68.5% 24.9%)",
-  "--secondary": "hsl(217.5 22.2% 14.1%)",
-  "--secondary-foreground": "hsl(217.5 16.7% 90.6%)",
-  "--muted": "hsl(217.5 22.2% 14.1%)",
-  "--muted-foreground": "hsl(216 17.6% 83.3%)",
-  "--accent": "hsl(173 73.2% 16.1%)",
-  "--accent-foreground": "hsl(174.3 51.2% 92%)",
-  "--destructive": "hsl(0 80.4% 80%)",
-  "--destructive-foreground": "hsl(0 65.4% 26.1%)",
-  "--border": "hsl(217.5 17.1% 27.5%)",
-  "--input": "hsl(217.5 17.1% 27.5%)",
-  "--ring": "hsl(223.4 72.4% 55.9%)",
-  "--success": "hsl(143.1 47.9% 71.4%)",
-  "--success-foreground": "hsl(145.9 58.6% 17.1%)",
-  "--warning": "hsl(41.8 88% 70.6%)",
-  "--warning-foreground": "hsl(39.1 89.9% 19.4%)",
+  "--background": "hsl(0 0% 8.2%)",
+  "--foreground": "hsl(48 23.8% 95.9%)",
+  "--card": "hsl(48 4.5% 12%)",
+  "--card-foreground": "hsl(48 23.8% 95.9%)",
+  "--popover": "hsl(48 4.5% 12%)",
+  "--popover-foreground": "hsl(48 23.8% 95.9%)",
+  "--primary": "hsl(44.5 100% 50%)",
+  "--primary-foreground": "hsl(0 0% 8.2%)",
+  "--secondary": "hsl(48 4.5% 12%)",
+  "--secondary-foreground": "hsl(48 23.8% 95.9%)",
+  "--muted": "hsl(48 4.5% 21.8%)",
+  "--muted-foreground": "hsl(45 9.3% 83.1%)",
+  "--accent": "hsl(186.7 64.3% 16.5%)",
+  "--accent-foreground": "hsl(186.9 61.9% 91.8%)",
+  "--destructive": "hsl(7.5 74.6% 76.9%)",
+  "--destructive-foreground": "hsl(6.6 77.4% 20.8%)",
+  "--border": "hsl(60 2.8% 28.2%)",
+  "--input": "hsl(45 9.3% 83.1%)",
+  "--ring": "hsl(44.5 100% 50%)",
+  "--success": "hsl(130.5 37.3% 70%)",
+  "--success-foreground": "hsl(136.7 58.9% 14.3%)",
+  "--warning": "hsl(32.7 83.5% 69%)",
+  "--warning-foreground": "hsl(31.9 91% 17.5%)",
+  "--grid-line": "hsl(48 4.5% 16%)",
   colorScheme: "dark",
 } as CSSProperties
