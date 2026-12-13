@@ -23,7 +23,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @vibe/app-vite exec vite build --base /Evals/
+      - run: pnpm --filter @vibe/app-vite exec vite build --base /AI-Review-Tracer/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/vite/dist
