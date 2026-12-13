@@ -4,7 +4,7 @@ A small browser tool for reviewing AI outputs: read each output, label it, note 
 
 I built it while running my first eval, which tested Gemini 4 Hydrogen on extracting action items from email threads. The method (read traces, write open notes, group them into categories, count) follows the error-analysis process.
 
-**Live tool:** https://chaitralikore.github.io/Evals/
+**Live tool:** https://chaitralikore.github.io/AI-Review-Tracer/
 
 
 ---
