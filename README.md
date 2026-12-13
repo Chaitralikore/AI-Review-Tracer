@@ -6,7 +6,6 @@ I built it while running my first eval, which tested Gemini 4 Hydrogen on extrac
 
 **Live tool:** https://chaitralikore.github.io/Evals/
 
-Everything runs in the browser. Nothing is uploaded anywhere.
 
 ---
 
@@ -57,11 +56,11 @@ The ID 25 result came from a rule I wrote ("a deadline changes only if the perso
 - Most threads were run once. Outputs can vary between runs.
 - The labels are mine. Several were judgment calls, and I revised a few as my rules got clearer.
 - v2 was written after I had seen these exact failures, so the fixes are not evidence that it works on new threads.
-- One model, one task, one prompt.
+  
 
 ## Using the tool
 
-1. Open the live tool (or open `index.html` in a browser).
+1. Open the live tool (AI-Review-Tracer).
 2. Click **Import CSV** and choose `Hydrogen email eval - TraceLog.csv`.
 3. Click **Import v2 results** and choose `Hydrogen email eval - v2 results.csv`.
 4. Use the tabs:
@@ -127,9 +126,6 @@ Rules:
 ```
 </details>
 
-## Built with
-
-Plain HTML, CSS and JavaScript in a single file, built with Google Antigravity.
 
 ## Next
 
