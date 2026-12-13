@@ -4,7 +4,7 @@ A small browser tool for reviewing AI outputs: read each output, label it, note 
 
 I built it while running my first eval, which tested Gemini 4 Hydrogen on extracting action items from email threads. The method (read traces, write open notes, group them into categories, count) follows the error-analysis process.
 
-**Live tool:** https://chaitralikore.github.io/AI-Review-Tracer/
+**Live tool:** https://chaitralikore.github.io/Evals/
 
 Everything runs in the browser. Nothing is uploaded anywhere.
 
@@ -14,7 +14,6 @@ Everything runs in the browser. Nothing is uploaded anywhere.
 
 | File | What it is |
 |---|---|
-| `index.html` | The tool. One file, no backend, no dependencies. |
 | `Hydrogen email eval - TraceLog.csv` | The 40 traces from the eval, with my labels, notes and categories. |
 | `Hydrogen email eval - v2 results.csv` | The 15 threads I re-ran with a revised prompt, with the v2 outputs and verdicts. |
 
