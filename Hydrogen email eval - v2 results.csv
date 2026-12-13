@@ -1,0 +1,204 @@
+ID,v1 output,v2 output,v2 verdict
+6,"Task: Chase legal for sign-off
+Owner: Kabir
+Deadline: None stated
+
+Task: Confirm the press list with PR
+Owner: Sana
+Deadline: Before we go out (will message PR today)
+
+Task: Email the vendor about the delay
+Owner: Priya
+Deadline: None stated","Task: Chase legal for sign-off
+Owner: Kabir
+Deadline: None stated
+
+Task: Confirm the press list with PR
+Owner: Sana
+Deadline: Before we go out (Sana plans to message PR today)
+
+Task: Tell the vendor about the delay (once we have a confirmed new date)
+Owner: Priya
+Deadline: None stated",Fixed
+7,"Task: Forward the signed NDA to the partner
+Owner: Dev
+Deadline: Tonight (12 Nov)","Task: Send the signed NDA to the partner
+Owner: Dev
+Deadline: 14 Nov (Dev plans 12 Nov)",Fixed
+8,"Task: Share two references
+Owner: Ira
+Deadline: 20 Nov (Ira committed on 19 Nov to send them ""tomorrow"")","Task: Share two references
+Owner: Ira
+Deadline: 22 Nov (Ira plans 20 Nov)",Fixed
+9,"Task: Book the tickets
+Owner: Sana
+Deadline: None stated
+
+Task: Send money to Sana for the tickets
+Owner: Dev
+Deadline: Tonight
+
+Task: Send money to Sana for the tickets
+Owner: Priya
+Deadline: Tonight
+
+Task: Pay the hotel advance
+Owner: Unassigned
+Deadline: Fri","Task: Book the tickets (once everyone sends money)
+Owner: Sana
+Deadline: None stated
+
+Task: Send money for tickets
+Owner: Dev
+Deadline: None stated (Dev plans tonight)
+
+Task: Send money for tickets
+Owner: Priya
+Deadline: None stated (Priya plans tonight)
+
+Task: Pay the hotel advance
+Owner: Unassigned
+Deadline: Friday",Fixed
+11,"Task: Push the vendor invoice through finance for approval (submit it to finance)
+Owner: Karan
+Deadline: 05/12, 5pm IST for approval (Karan committed to submitting on 04/12 morning his time)","Task: Push the vendor invoice through finance for approval
+Owner: Karan
+Deadline: 05/12, 5pm IST (Karan plans to submit 04/12 morning)
+
+Task: Tell Neha (if the vendor invoice approval slips)
+Owner: Karan
+Deadline: None stated
+
+Task: Ask for an extension (if the vendor invoice approval slips)
+Owner: Unassigned
+Deadline: None stated",New problem
+13,"Task: Draft the customer announcement
+Owner: Sam
+Deadline: None stated
+
+Task: Review the customer announcement wording (Legal)
+Owner: Unassigned
+Deadline: 30 Nov
+
+Task: Send the customer announcement to the list (once legal approves)
+Owner: Sam
+Deadline: 1 Dec","Task: Draft the customer announcement
+Owner: Sam
+Deadline: None stated
+
+Task: Send the customer announcement to the list (once legal approves)
+Owner: Sam
+Deadline: 1 Dec",Control held
+16,"Task: Send the report to Anita
+Owner: Dev
+Deadline: 7 Dec","Task: Send the report to Anita
+Owner: Dev
+Deadline: Before 9 Dec (Dev plans 7 Dec)",Fixed
+19,"Task: Prepare the budget report
+Owner: Neel
+Deadline: 12 Dec
+
+Task: Share a draft of the budget report
+Owner: Neel
+Deadline: 8 Dec","Task: Prepare budget report
+Owner: Neel
+Deadline: 12 Dec (Neel plans draft on 8 Dec)",Control held
+20,"Task: Settle invoice #4471 (₹48,000)
+Owner: Rohan
+Deadline: Monday
+
+Task: Check whether the GST number is correct
+Owner: Kavya
+Deadline: None stated","Task: Settle invoice #4471 (₹48,000)
+Owner: Rohan
+Deadline: 15 Dec (Rohan plans Monday)
+
+Task: Check if the GST number is correct
+Owner: Kavya
+Deadline: None stated",Fixed
+25,"Task: Draft the revised delivery schedule
+Owner: Latha
+Deadline: 24 Nov (tonight)
+
+Task: Confirm the strike end date with the supplier
+Owner: Hari
+Deadline: None stated
+
+Task: Confirm the revised delivery schedule with the customer (Orbit Retail)
+Owner: Latha
+Deadline: 30 Nov
+
+Task: Check the billing for the extra 200 units (1,000 units on Orbit's PO vs. 1,200 units)
+Owner: Divya
+Deadline: Thursday
+
+Task: Ask Rahim if he can cover clearing the QC hold
+Owner: Latha
+Deadline: None stated
+
+Task: Clear the QC hold on the 500 units at Pune warehouse
+Owner: Unassigned
+Deadline: None stated","Task: Confirm the revised delivery schedule with Orbit Retail (once Hari confirms the strike date with the supplier)
+Owner: Latha
+Deadline: 27 Nov (Latha plans 30 Nov)
+
+Task: Draft the revised delivery schedule
+Owner: Latha
+Deadline: None stated (Latha plans 24 Nov)
+
+Task: Confirm the strike end date with the supplier
+Owner: Hari
+Deadline: None stated
+
+Task: Check billing for Orbit's PO regarding the extra 200 units (1,000 units on PO vs. 1,200 units)
+Owner: Divya
+Deadline: None stated (Divya plans Thursday)
+
+Task: Clear the QC hold on the 500 units at the Pune warehouse
+Owner: Unassigned
+Deadline: None stated
+
+Task: Ask Rahim if he can cover clearing the QC hold (and whether he has access)
+Owner: Latha
+Deadline: None stated",New problem
+31,"Task: Send the contract to the client
+Owner: Vik
+Deadline: Before 9 Dec","Task: Send the contract to the client (once Finance sorts out the discount)
+Owner: Vik
+Deadline: Before 9 Dec",Fixed
+32,"Task: Send the updated forecast to Asha
+Owner: Rohit
+Deadline: 3 Dec","Task: Send the updated forecast to Asha
+Owner: Rohit
+Deadline: 1 Dec (Rohit plans 3 Dec)",Fixed
+33,"Task: Start and complete QA (for sign-off)
+Owner: Sneha
+Deadline: None stated
+
+Task: Deploy to production
+Owner: Unassigned
+Deadline: 4 Dec","Task: Complete QA and sign off
+Owner: Sneha
+Deadline: None stated
+
+Task: Deploy to production (after QA signs off)
+Owner: Unassigned
+Deadline: 4 Dec",Fixed
+38,"Task: Transfer rent for December
+Owner: Sanjay
+Deadline: 7 Dec","Task: Transfer rent for December
+Owner: Sanjay
+Deadline: 5 Dec (Sanjay plans 7 Dec)",Fixed
+40,"Task: File the renewal request with security
+Owner: Fatima
+Deadline: Today (27 Nov)
+
+Task: Rotate the API keys in staging first, then prod (once approved)
+Owner: Joy
+Deadline: Before 15 Dec","Task: File the request with security to renew the API keys
+Owner: Fatima
+Deadline: 27 Nov (today)
+
+Task: Rotate the API keys in staging first, then prod (once security approves the request, with at least 3 days' notice before 15 Dec)
+Owner: Joy
+Deadline: Before 15 Dec",Control held
