@@ -88,7 +88,7 @@ export function SummaryTab({ store }: {store: TraceStore;}) {
           </div>
         </dl>
         <p className="type-caption text-muted-foreground" data-oid="d545de7cb8">
-          Hand-written sample, one run per thread. v2 was written after seeing these threads, so fixes are not evidence it works on new ones.
+          Synthetic sample, one run per thread. v2 was written after seeing these threads, so fixes are not evidence it works on new ones.
         </p>
       </div>
 
