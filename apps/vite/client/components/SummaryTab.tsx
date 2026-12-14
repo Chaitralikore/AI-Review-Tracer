@@ -57,7 +57,7 @@ export function SummaryTab({ store }: {store: TraceStore;}) {
             <p className="type-caption text-muted-foreground" data-oid="f925911a4c" data-oid-text-editable="false" data-oid-text-source="expression:570d1c9e188b|text">{pct(issue, annotated)} of annotated</p>
           </div>
         </div>
-        <p className="type-caption text-muted-foreground" data-oid="66b63dce9c">Counts come from a hand-written sample.</p>
+        <p className="type-caption text-muted-foreground" data-oid="66b63dce9c">Counts come from a synthetic sample.</p>
       </div>
 
       <div className="flex flex-col gap-ds-md rounded-md border border-foreground bg-card p-ds-lg" data-oid="4b6bbd162f">
