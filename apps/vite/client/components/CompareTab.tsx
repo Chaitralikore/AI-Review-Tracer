@@ -105,7 +105,9 @@ export function CompareTab({ store, onImportV2Click }: Props) {
         </article>
       </div>
 
-      <p className="type-caption text-muted-foreground" data-oid="06bab107f8">Control held: the trace was OK in v1 and is still OK in v2.</p>
+      {t.v2_verdict === "Control held" && (
+        <p className="type-caption text-muted-foreground" data-oid="06bab107f8">Control held: the trace was OK in v1 and is still OK in v2.</p>
+      )}
 
       <nav className="flex items-center justify-between gap-ds-md" aria-label="Compare navigation" data-oid="825e3de893">
         <button
